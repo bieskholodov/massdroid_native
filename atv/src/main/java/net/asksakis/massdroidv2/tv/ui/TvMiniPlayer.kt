@@ -22,6 +22,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.VolumeDown
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.GraphicEq
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.MusicNote
@@ -79,7 +81,7 @@ private const val FOCUS_ATTACH_RETRY_MS = 50L
 // Explicit focus order along the bar: index 0 is the media surface, then the buttons in the
 // order they are drawn. The two volume buttons show only for a player elsewhere
 // (TvMiniPlayerViewModel.volumeShown), so the bar has three buttons or five.
-private const val TRANSPORT_BUTTON_COUNT = 5
+private const val TRANSPORT_BUTTON_COUNT = 6
 private const val VOLUME_BUTTON_COUNT = 2
 
 // Settle window before the bar is disarmed after focus leaves it, so a focus move between two
@@ -130,6 +132,8 @@ fun TvMiniPlayer(
     val buttonFocus = remember { List(TRANSPORT_BUTTON_COUNT) { FocusRequester() } }
     val volumeShown by viewModel.volumeShown.collectAsStateWithLifecycle()
     val canNext by viewModel.canNext.collectAsStateWithLifecycle()
+    val canFavorite by viewModel.canFavorite.collectAsStateWithLifecycle()
+    val isFavorite by viewModel.isFavorite.collectAsStateWithLifecycle()
     val playPauseButton by viewModel.playPauseButton.collectAsStateWithLifecycle()
     val barLastIndex = if (volumeShown) TRANSPORT_BUTTON_COUNT else TRANSPORT_BUTTON_COUNT - VOLUME_BUTTON_COUNT
     var focusedIndex by remember { mutableIntStateOf(0) }
@@ -267,6 +271,9 @@ fun TvMiniPlayer(
             },
             onPlayPause = viewModel::playPause,
             onNext = viewModel::next,
+            canFavorite = canFavorite,
+            isFavorite = isFavorite,
+            onToggleFavorite = viewModel::toggleFavorite,
             canNext = canNext,
             volumeShown = volumeShown,
             onVolumeDown = viewModel::volumeDown,
@@ -302,6 +309,9 @@ private fun MiniPlayerBar(
     onPlayPause: () -> Unit,
     onNext: () -> Unit,
     canNext: Boolean,
+    canFavorite: Boolean,
+    isFavorite: Boolean,
+    onToggleFavorite: () -> Unit,
     volumeShown: Boolean,
     onVolumeDown: () -> Unit,
     onVolumeUp: () -> Unit,
@@ -387,21 +397,33 @@ private fun MiniPlayerBar(
             )
         }
         Spacer(Modifier.width(6.dp))
+        IconButton(
+            onClick = onToggleFavorite,
+            enabled = canFavorite,
+            modifier = buttonModifier(2).pointerClick(enabled = canFavorite, onClick = onToggleFavorite)
+        ) {
+            Icon(
+                if (isFavorite) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
+                contentDescription = if (isFavorite) "Убрать из избранного" else "Добавить в избранное",
+                tint = if (isFavorite) MaterialTheme.colorScheme.primary else LocalContentColor.current
+            )
+        }
+        Spacer(Modifier.width(6.dp))
         // Disabled, the button keeps its focus, so LEFT and RIGHT still step across it.
         IconButton(
             onClick = onNext,
-            modifier = buttonModifier(2).pointerClick(enabled = canNext, onClick = onNext),
+            modifier = buttonModifier(3).pointerClick(enabled = canNext, onClick = onNext),
             enabled = canNext
         ) {
             Icon(Icons.Filled.SkipNext, contentDescription = "Next")
         }
         Spacer(Modifier.width(6.dp))
         if (volumeShown) {
-            IconButton(onClick = onVolumeDown, modifier = buttonModifier(3).pointerClick(onClick = onVolumeDown)) {
+            IconButton(onClick = onVolumeDown, modifier = buttonModifier(4).pointerClick(onClick = onVolumeDown)) {
                 Icon(Icons.AutoMirrored.Filled.VolumeDown, contentDescription = "Volume down")
             }
             Spacer(Modifier.width(6.dp))
-            IconButton(onClick = onVolumeUp, modifier = buttonModifier(4).pointerClick(onClick = onVolumeUp)) {
+            IconButton(onClick = onVolumeUp, modifier = buttonModifier(5).pointerClick(onClick = onVolumeUp)) {
                 Icon(Icons.AutoMirrored.Filled.VolumeUp, contentDescription = "Volume up")
             }
             Spacer(Modifier.width(6.dp))
