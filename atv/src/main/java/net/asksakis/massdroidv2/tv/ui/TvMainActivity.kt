@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.BugReport
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -56,7 +55,6 @@ class TvMainActivity : ComponentActivity() {
         setContent {
             MassDroidTvTheme {
                 TvRoot(miniPlayerShortcut = miniPlayerShortcut)
-                DevBuildBadge()
             }
         }
     }
@@ -125,23 +123,3 @@ class TvMainActivity : ComponentActivity() {
     }
 }
 
-/**
- * Dev-build marker, as on the phone: a small translucent bug icon in the top-right corner, shown
- * only on debug builds so a dev APK can be told apart from a release install that has the same
- * name and version. It sits in the margin right of the Home Settings button and is not
- * focusable, so the D-pad never lands on it. No-op on release.
- */
-@Composable
-private fun DevBuildBadge() {
-    if (!net.asksakis.massdroidv2.tv.BuildConfig.DEBUG) return
-    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.TopEnd) {
-        Icon(
-            imageVector = Icons.Filled.BugReport,
-            contentDescription = "Dev build",
-            tint = MaterialTheme.colorScheme.error.copy(alpha = 0.55f),
-            modifier = Modifier
-                .padding(end = 20.dp, top = 12.dp)
-                .size(20.dp)
-        )
-    }
-}
