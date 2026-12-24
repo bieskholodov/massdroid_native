@@ -1,5 +1,7 @@
 package net.asksakis.massdroidv2.ui.components
 
+import net.asksakis.massdroidv2.ui.shared.localizedText
+
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -170,7 +172,7 @@ internal fun PlaylistPickerFrame(
                                 OutlinedTextField(
                                     value = newPlaylistName,
                                     onValueChange = { newPlaylistName = it },
-                                    placeholder = { Text("Playlist name") },
+                                    placeholder = { Text(localizedText("Playlist name")) },
                                     singleLine = true,
                                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                                     keyboardActions = KeyboardActions(
@@ -222,7 +224,7 @@ internal fun PlaylistPickerFrame(
                         }
                         if (isEmpty && !showCreateField) {
                             Text(emptyText)
-                            MdTextButton(onClick = onRetry) { Text("Reload") }
+                            MdTextButton(onClick = onRetry) { Text(localizedText("Reload")) }
                         } else {
                             list()
                         }
@@ -233,7 +235,7 @@ internal fun PlaylistPickerFrame(
         confirmButton = {},
         dismissButton = {
             MdTextButton(onClick = onDismiss) {
-                Text("Close")
+                Text(localizedText("Close"))
             }
         }
     )
