@@ -160,7 +160,7 @@ private val russian = mapOf(
     "Albums You Might Like" to "Альбомы, которые могут вам понравиться",
     "Artists You Might Like" to "Исполнители, которые могут вам понравиться",
     "Nothing playing" to "Ничего не воспроизводится",
-    "Playing" to "Воспроизводится"
+    "Playing" to "Воспроизводится",
     "Mixes" to "Миксы",
     "Smart Mix" to "Умный микс",
     "Smart Playlists" to "Умные плейлисты",
