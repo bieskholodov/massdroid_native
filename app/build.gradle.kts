@@ -121,6 +121,7 @@ android {
             // with no storeFile failed the packaging step instead. findByName, because F-Droid
             // deletes the signingConfigs block above before it builds (remove_signing_keys).
             signingConfig = signingConfigs.findByName("release")?.takeIf { it.storeFile != null }
+                ?: signingConfigs.getByName("debug") // Installable release variant when no private release keystore is configured.
             // Reproducible-build: strip VCS info so the commit hash AGP embeds in
             // the manifest does not differ between build hosts. AGP 8.3+.
             vcsInfo.include = false
