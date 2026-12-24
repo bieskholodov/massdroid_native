@@ -247,7 +247,7 @@ fun TvSortDialog(
                 }
                 albumTypes?.let { selectedTypes ->
                     Spacer(Modifier.height(12.dp))
-                    Text("Album types", style = MaterialTheme.typography.labelLarge)
+                    Text(localizedText("Album types"), style = MaterialTheme.typography.labelLarge)
                     Spacer(Modifier.height(6.dp))
                     FlowRow(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
