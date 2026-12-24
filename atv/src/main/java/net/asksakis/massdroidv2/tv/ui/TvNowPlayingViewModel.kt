@@ -172,6 +172,7 @@ class TvNowPlayingViewModel @Inject constructor(
 
     /** Selected queue state (shuffle/repeat live here, per MA). */
     val queueState: StateFlow<QueueState?> = playerRepository.queueState
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
     val canFavorite: StateFlow<Boolean> = queueState
         .map { it?.currentItem?.track?.mediaType == MediaType.TRACK }
         .distinctUntilChanged()
@@ -180,7 +181,6 @@ class TvNowPlayingViewModel @Inject constructor(
         .map { it?.currentItem?.track?.favorite == true }
         .distinctUntilChanged()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     /** A few words about the playing album, or its artist ([AboutTextResolver.follow]). */
     val about: StateFlow<AboutText> = aboutTextResolver
