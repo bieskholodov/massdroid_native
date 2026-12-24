@@ -1522,10 +1522,10 @@ private fun SyncProbeResultDialog(outcome: SyncProbeOutcome, onDismiss: () -> Un
                             Text(localizedText("No speaker matched the stream."))
                         }
                         result.analysis.peaks.forEach { peak ->
-                            Text(localizedText("Speaker at ${ms(peak.lagUs)}, strength ${")%.2f".format(peak.strength)}")
+                            Text("Speaker at ${ms(peak.lagUs)}, strength ${"%.2f".format(peak.strength)}")
                         }
                         Text(
-                            localizedText("Clarity ${")%.1f".format(result.analysis.clarity)}; below 5 the peaks are noise.",
+                            "Clarity ${"%.1f".format(result.analysis.clarity)}; below 5 the peaks are noise.",
                             style = detail, color = detailColor
                         )
                         Text(
@@ -1570,7 +1570,7 @@ private fun UpdateAvailableDialog(
         title = { Text(localizedText("Update available")) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(localizedText("Version ${updateInfo.version} is available${if (fileSizeMb > 0) ") (${fileSizeMb} MB)" else ""}.")
+                Text("Version ${updateInfo.version} is available${if (fileSizeMb > 0) " (${fileSizeMb} MB)" else ""}.")
                 Text(
                     updateInfo.releaseNotes.take(500).ifBlank { "No release notes." },
                     style = MaterialTheme.typography.bodySmall,
