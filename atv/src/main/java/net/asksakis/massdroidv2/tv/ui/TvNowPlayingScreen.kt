@@ -52,6 +52,8 @@ import androidx.compose.material.icons.filled.Shuffle
 import androidx.compose.material.icons.filled.SkipNext
 import androidx.compose.material.icons.filled.SkipPrevious
 import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -132,6 +134,8 @@ fun TvNowPlayingScreen(
         label = "cover"
     )
     val lyricsShown by viewModel.lyricsShown.collectAsStateWithLifecycle()
+    val isFavorite by viewModel.isFavorite.collectAsStateWithLifecycle()
+    val canFavorite by viewModel.canFavorite.collectAsStateWithLifecycle()
     val volumeShown by viewModel.volumeShown.collectAsStateWithLifecycle()
     val lyrics by viewModel.lyrics.collectAsStateWithLifecycle()
     val playFocus = remember { FocusRequester() }
@@ -299,6 +303,12 @@ fun TvNowPlayingScreen(
                         horizontalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterHorizontally),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
+                        TransportIcon(
+                            if (isFavorite) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
+                            if (isFavorite) "Убрать из избранного" else "Добавить в избранное",
+                            active = isFavorite,
+                            enabled = canFavorite
+                        ) { viewModel.toggleFavorite() }
                         TransportIcon(Icons.Filled.ThumbDown, "Not for me") { viewModel.dislikeCurrentTrack() }
                         TransportIcon(Icons.Filled.MusicNote, "Lyrics", active = lyricsShown) { viewModel.toggleLyrics() }
                         if (volumeShown) {
