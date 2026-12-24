@@ -965,6 +965,7 @@ private val SCAFFOLD_FAB_SPACING = 16.dp
  */
 @Composable
 private fun SearchEntryField(onClick: () -> Unit) {
+    val isRussian = LocalConfiguration.current.locales[0]?.language == "ru"
     Surface(
         onClick = onClick,
         shape = MaterialTheme.shapes.extraLarge,
@@ -972,7 +973,7 @@ private fun SearchEntryField(onClick: () -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .height(SearchFieldDefaults.Height)
-            .semantics { contentDescription = if (LocalConfiguration.current.locales[0]?.language == "ru") "Поиск" else "Search" }
+            .semantics { contentDescription = if (isRussian) "Поиск" else "Search" }
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
