@@ -102,7 +102,7 @@ private fun VersionsItem(serverVersion: String?) {
  */
 private fun copyToClipboard(context: Context, text: String) {
     val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-    clipboard.setPrimaryClip(ClipData.newPlainText(localizedText("MassDroid versions"), text))
+    clipboard.setPrimaryClip(ClipData.newPlainText("MassDroid versions", text))
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
         Toast.makeText(context, "Copied", Toast.LENGTH_SHORT).show()
     }
