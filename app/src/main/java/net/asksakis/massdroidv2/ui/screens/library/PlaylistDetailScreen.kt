@@ -1,5 +1,7 @@
 package net.asksakis.massdroidv2.ui.screens.library
 
+import net.asksakis.massdroidv2.ui.shared.localizedText
+
 import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import net.asksakis.massdroidv2.ui.components.MdIconButton
 import net.asksakis.massdroidv2.ui.components.MdTextButton
@@ -207,7 +209,7 @@ fun PlaylistDetailScreen(
                             Icon(Icons.Default.PlayArrow, contentDescription = null)
                         }
                         Spacer(modifier = Modifier.width(8.dp))
-                        Text("Play All")
+                        Text(localizedText("Play All"))
                     }
                     MdTextButton(
                         onClick = { showPlaySheet = true },
@@ -224,7 +226,7 @@ fun PlaylistDetailScreen(
             if (viewModel.isDynamicPlaylist) {
                 item(key = "dynamic-note") {
                     Text(
-                        "Preview only. This playlist is rebuilt each time you play it.",
+                        localizedText("Preview only. This playlist is rebuilt each time you play it."),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)
@@ -361,8 +363,8 @@ private fun PlaylistPlaySheet(viewModel: PlaylistDetailViewModel, onDismiss: () 
         Column(modifier = Modifier.padding(bottom = 32.dp)) {
             ListItem(
                 colors = SheetDefaults.listItemColors(),
-                headlineContent = { Text("Play Next") },
-                supportingContent = { Text("Insert after current track") },
+                headlineContent = { Text(localizedText("Play Next")) },
+                supportingContent = { Text(localizedText("Insert after current track")) },
                 leadingContent = { Icon(Icons.Default.SkipNext, contentDescription = null) },
                 modifier = Modifier.clickable {
                     onDismiss()
@@ -371,8 +373,8 @@ private fun PlaylistPlaySheet(viewModel: PlaylistDetailViewModel, onDismiss: () 
             )
             ListItem(
                 colors = SheetDefaults.listItemColors(),
-                headlineContent = { Text("Add to Queue") },
-                supportingContent = { Text("Add to end of queue") },
+                headlineContent = { Text(localizedText("Add to Queue")) },
+                supportingContent = { Text(localizedText("Add to end of queue")) },
                 leadingContent = { Icon(Icons.Default.QueueMusic, contentDescription = null) },
                 modifier = Modifier.clickable {
                     onDismiss()
@@ -381,8 +383,8 @@ private fun PlaylistPlaySheet(viewModel: PlaylistDetailViewModel, onDismiss: () 
             )
             ListItem(
                 colors = SheetDefaults.listItemColors(),
-                headlineContent = { Text("Replace Queue") },
-                supportingContent = { Text("Replace queue without playing") },
+                headlineContent = { Text(localizedText("Replace Queue")) },
+                supportingContent = { Text(localizedText("Replace queue without playing")) },
                 leadingContent = { Icon(Icons.Default.PlaylistPlay, contentDescription = null) },
                 modifier = Modifier.clickable {
                     onDismiss()
@@ -391,8 +393,8 @@ private fun PlaylistPlaySheet(viewModel: PlaylistDetailViewModel, onDismiss: () 
             )
             ListItem(
                 colors = SheetDefaults.listItemColors(),
-                headlineContent = { Text("Start Radio") },
-                supportingContent = { Text("Play similar tracks") },
+                headlineContent = { Text(localizedText("Start Radio")) },
+                supportingContent = { Text(localizedText("Play similar tracks")) },
                 leadingContent = { Icon(Icons.Default.Radio, contentDescription = null) },
                 modifier = Modifier.clickable {
                     onDismiss()
@@ -440,13 +442,13 @@ private fun PlaylistSortSheet(
             verticalArrangement = Arrangement.spacedBy(18.dp)
         ) {
             Text(
-                text = "Playlist options",
+                text = localizedText("Playlist options"),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold
             )
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
-                    text = "Sort",
+                    text = localizedText("Sort"),
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold
                 )
@@ -461,14 +463,14 @@ private fun PlaylistSortSheet(
             }
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
-                    text = "Display",
+                    text = localizedText("Display"),
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold
                 )
                 FilterChip(
                     selected = favoritesOnly,
                     onClick = onToggleFavorites,
-                    label = { Text("Favorites only") }
+                    label = { Text(localizedText("Favorites only")) }
                 )
             }
             Spacer(modifier = Modifier.height(8.dp))
@@ -517,10 +519,10 @@ private fun MoveTrackDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Move to Playlist") },
+        title = { Text(localizedText("Move to Playlist")) },
         text = {
             if (playlists.isEmpty()) {
-                Text("No other playlists available.")
+                Text(localizedText("No other playlists available."))
             } else {
                 LazyColumn(
                     modifier = Modifier
@@ -548,7 +550,7 @@ private fun MoveTrackDialog(
         confirmButton = {},
         dismissButton = {
             MdTextButton(onClick = onDismiss) {
-                Text("Close")
+                Text(localizedText("Close"))
             }
         }
     )
