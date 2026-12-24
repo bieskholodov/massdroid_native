@@ -1,5 +1,7 @@
 package net.asksakis.massdroidv2.ui.components
 
+import net.asksakis.massdroidv2.ui.shared.localizedText
+
 
 import android.util.Log
 import androidx.compose.foundation.clickable
@@ -72,7 +74,7 @@ fun GroupPlayersSheet(
                 // Reverse-lookup flow: target is a member-only player.
                 if (potentialLeaders.isEmpty()) {
                     Text(
-                        "No player on this server can host ${targetPlayer.displayName} in a sync group.",
+                        localizedText("No player on this server can host ${targetPlayer.displayName} in a sync group."),
                         modifier = Modifier.padding(16.dp),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -103,7 +105,7 @@ fun GroupPlayersSheet(
 
             if (otherPlayers.isEmpty()) {
                 Text(
-                    "No other players available for grouping.",
+                    localizedText("No other players available for grouping."),
                     modifier = Modifier.padding(16.dp),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -116,7 +118,7 @@ fun GroupPlayersSheet(
                         colors = SheetDefaults.listItemColors(),
                         headlineContent = { Text(player.displayName) },
                         supportingContent = if (isStatic) {
-                            { Text("permanent member", style = MaterialTheme.typography.bodySmall) }
+                            { Text(localizedText("permanent member"), style = MaterialTheme.typography.bodySmall) }
                         } else null,
                         leadingContent = {
                             Checkbox(
@@ -150,7 +152,7 @@ fun GroupPlayersSheet(
                             onApply(emptyList())
                             onDismiss()
                         }) {
-                            Text("Unsync All")
+                            Text(localizedText("Unsync All"))
                         }
                         Spacer(modifier = Modifier.width(8.dp))
                     }
