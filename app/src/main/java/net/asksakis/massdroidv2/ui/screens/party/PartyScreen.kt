@@ -1,5 +1,7 @@
 package net.asksakis.massdroidv2.ui.screens.party
 
+import net.asksakis.massdroidv2.ui.shared.localizedText
+
 import android.os.SystemClock
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -144,7 +146,7 @@ fun PartyScreen(
             containerColor = Color.Transparent,
             topBar = {
                 TopAppBar(
-                    title = { Text("Party") },
+                    title = { Text(localizedText("Party")) },
                     colors = TopAppBarDefaults.topAppBarColors(
                         containerColor = Color.Transparent,
                         scrolledContainerColor = Color.Transparent
@@ -284,14 +286,14 @@ internal fun PartyJoinFooter(link: PartyJoinLink, isDark: Boolean) {
     if (link.homeNetworkOnly) {
         PartyCard(isDark) {
             Text(
-                text = "This link works only on your home network. Set an External URL or " +
+                text = localizedText("This link works only on your home network. Set an External URL or ") +
                     "Remote Access in Music Assistant so guests on mobile data can join.",
                 style = MaterialTheme.typography.bodySmall
             )
         }
     } else {
         Text(
-            text = "Guests open the link on their own phone. No app needed.",
+            text = localizedText("Guests open the link on their own phone. No app needed."),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center
@@ -380,7 +382,7 @@ internal fun PartyPlayerCard(
     PartyCard(isDark) {
         PartyCardRow(icon = icon, onClick = onChange.takeIf { changeOnRow }, enabled = control?.saving != true) {
             Text(
-                text = "Party Player",
+                text = localizedText("Party Player"),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -408,7 +410,7 @@ private fun PartyPlayerChange(control: PartyPlayerControl, device: PartyDevice, 
     if (control.saving) {
         Spacer(Modifier.height(8.dp))
         Text(
-            text = "Changing the party player...",
+            text = localizedText("Changing the party player..."),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -421,7 +423,7 @@ private fun PartyPlayerChange(control: PartyPlayerControl, device: PartyDevice, 
     if (device.largeTargets) {
         Spacer(Modifier.height(if (control.error == null) 8.dp else 4.dp))
         OutlinedButton(onClick = onChange, modifier = Modifier.heightIn(min = 56.dp)) {
-            Text("Change party player", fontSize = 18.sp)
+            Text(localizedText("Change party player"), fontSize = 18.sp)
         }
     }
 }
@@ -598,7 +600,7 @@ private fun PartyNotice(
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     FilledTonalButton(onClick = onRefresh, modifier = Modifier.align(Alignment.End)) {
-                        Text("Refresh")
+                        Text(localizedText("Refresh"))
                     }
                 }
             }
