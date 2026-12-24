@@ -1,5 +1,7 @@
 package net.asksakis.massdroidv2.tv.ui
 
+import net.asksakis.massdroidv2.ui.shared.localizedText
+
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
@@ -102,7 +104,7 @@ fun TvQueueScreen(viewModel: TvQueueViewModel = hiltViewModel()) {
                     TvLoadFailed("Couldn't load the queue.", EDGE, onRetry = viewModel::retry)
                 items.isEmpty() -> {
                     Text(
-                        "Queue is empty",
+                        localizedText("Queue is empty"),
                         style = MaterialTheme.typography.bodyLarge,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(horizontal = EDGE)
@@ -148,7 +150,7 @@ private fun ChapterRow(
             horizontalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             Text(
-                "${index + 1}",
+                localizedText("${index + 1}"),
                 style = MaterialTheme.typography.titleMedium,
                 color = LocalContentColor.current.copy(alpha = 0.7f),
                 modifier = Modifier.width(36.dp)
