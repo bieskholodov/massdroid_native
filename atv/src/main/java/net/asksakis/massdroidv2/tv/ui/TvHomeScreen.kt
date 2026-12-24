@@ -169,26 +169,26 @@ fun TvHomeScreen(
                 key(section.shelfKey) {
                     when (section) {
                         is DiscoverSection.AlbumSection -> ContentShelf(
-                            section.title,
+                            localizedText(section.title),
                             section.albums.map { MediaCardData(it.uri, it.imageUrl, it.name, it.artistNames) },
                             onClick = { viewModel.playMedia(it.uri) },
                             focusModifierFor = sectionFocus(section.title, focusModifierFor)
                         )
                         is DiscoverSection.ArtistSection -> ContentShelf(
-                            section.title,
+                            localizedText(section.title),
                             section.artists.map { MediaCardData(it.uri, it.imageUrl, it.name, null, it.itemId, it.provider) },
                             onClick = { onOpenArtist(it.itemId, it.provider) },
                             circular = true,
                             focusModifierFor = sectionFocus(section.title, focusModifierFor)
                         )
                         is DiscoverSection.PlaylistSection -> ContentShelf(
-                            section.title,
+                            localizedText(section.title),
                             section.playlists.map { MediaCardData(it.uri, it.imageUrl, it.name, null) },
                             onClick = { viewModel.playMedia(it.uri) },
                             focusModifierFor = sectionFocus(section.title, focusModifierFor)
                         )
                         is DiscoverSection.TrackSection -> ContentShelf(
-                            section.title,
+                            localizedText(section.title),
                             section.tracks.map { MediaCardData(it.uri, it.imageUrl, it.name, it.artistNames) },
                             onClick = { viewModel.playMedia(it.uri) },
                             focusModifierFor = sectionFocus(section.title, focusModifierFor)
