@@ -1,5 +1,7 @@
 package net.asksakis.massdroidv2.ui.components
 
+import net.asksakis.massdroidv2.ui.shared.localizedText
+
 import net.asksakis.massdroidv2.ui.components.icons.Bookshelf
 
 import androidx.compose.foundation.ExperimentalFoundationApi
