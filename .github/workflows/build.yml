@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - dev
+      - feature/russian-localization
     paths-ignore:
       - '*.md'
       - 'screenshots/**'
