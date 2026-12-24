@@ -101,7 +101,12 @@ fun LibraryScreen(
     viewModel: LibraryViewModel = hiltViewModel()
 ) {
     val selectedTab by viewModel.currentTab.collectAsStateWithLifecycle()
-    val tabs = listOf("Artists", "Albums", "Tracks", "Playlists", "Radios", "Audiobooks", "Podcasts", "Browse")
+    val isRussian = LocalConfiguration.current.locales[0]?.language == "ru"
+    val tabs = if (isRussian) {
+        listOf("Исполнители", "Альбомы", "Треки", "Плейлисты", "Радио", "Аудиокниги", "Подкасты", "Обзор")
+    } else {
+        listOf("Artists", "Albums", "Tracks", "Playlists", "Radios", "Audiobooks", "Podcasts", "Browse")
+    }
 
     val artists by viewModel.artists.collectAsStateWithLifecycle()
     val albums by viewModel.albums.collectAsStateWithLifecycle()
