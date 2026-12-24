@@ -1,5 +1,7 @@
 package net.asksakis.massdroidv2.ui.nfc
 
+import net.asksakis.massdroidv2.ui.shared.localizedText
+
 import android.app.Activity
 import android.content.Intent
 import android.provider.Settings
@@ -262,7 +264,7 @@ fun NfcWriteSheet(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(horizontal = SheetDefaults.HeaderHorizontalPadding)
-                    ) { Text("Open NFC settings") }
+                    ) { Text(localizedText("Open NFC settings")) }
                 }
                 else -> when (val current = stage) {
                     is WriteStage.ChoosingMedia -> MediaChoice(
@@ -298,7 +300,7 @@ fun NfcWriteSheet(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .padding(horizontal = SheetDefaults.HeaderHorizontalPadding)
-                        ) { Text("Start over") }
+                        ) { Text(localizedText("Start over")) }
                     }
                     is WriteStage.Done -> Column {
                         NfcMessage(
@@ -424,7 +426,7 @@ private fun PlayerChoice(
     LazyColumn(modifier = Modifier.padding(bottom = 8.dp)) {
         item {
             Text(
-                text = "Which speaker should ${media.tagLabel} start playing on?",
+                text = localizedText("Which speaker should ${media.tagLabel} start playing on?"),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.padding(
@@ -484,8 +486,8 @@ private fun PlayerChoice(
             HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
             ListItem(
                 colors = SheetDefaults.listItemColors(),
-                headlineContent = { Text("Whichever is selected") },
-                supportingContent = { Text("at the time of the tap") },
+                headlineContent = { Text(localizedText("Whichever is selected")) },
+                supportingContent = { Text(localizedText("at the time of the tap")) },
                 leadingContent = {
                     Icon(
                         imageVector = Icons.Default.Speaker,
@@ -518,7 +520,7 @@ private fun VolumeChoice(volume: Int?, onVolumeChange: (Int?) -> Unit) {
             verticalAlignment = Alignment.CenterVertically
         ) {
             Column(modifier = Modifier.weight(1f)) {
-                Text("Set the volume too", style = MaterialTheme.typography.bodyMedium)
+                Text(localizedText("Set the volume too"), style = MaterialTheme.typography.bodyMedium)
                 Text(
                     text = volume?.let { "The tag will set it to $it%" }
                         ?: "The tag will leave the volume alone",
