@@ -82,7 +82,7 @@ private val russian = mapOf(
     "Start over" to "Начать заново",
     "Whichever is selected" to "Независимо от выбранного варианта",
     "at the time of the tap" to "в момент касания",
-    "Set the volume too" to "Также установить громкость"
+    "Set the volume too" to "Также установить громкость",
     "Not connected to Music Assistant" to "Нет подключения к Music Assistant",
     "Creating Smart Mix" to "Создание умного микса",
     "Search" to "Поиск",
