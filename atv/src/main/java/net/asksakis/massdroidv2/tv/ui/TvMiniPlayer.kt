@@ -1,5 +1,7 @@
 package net.asksakis.massdroidv2.tv.ui
 
+import net.asksakis.massdroidv2.ui.shared.localizedText
+
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -345,12 +347,12 @@ private fun MiniPlayerBar(
                         if (playing) {
                             Icon(
                                 Icons.Filled.GraphicEq,
-                                contentDescription = "Playing",
+                                contentDescription = localizedText("Playing"),
                                 modifier = Modifier.padding(end = 6.dp).size(14.dp)
                             )
                         }
                         Text(
-                            player?.currentMedia?.title?.takeIf { it.isNotBlank() } ?: "Nothing playing",
+                            player?.currentMedia?.title?.takeIf { it.isNotBlank() } ?: localizedText("Nothing playing"),
                             style = MaterialTheme.typography.titleSmall,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
