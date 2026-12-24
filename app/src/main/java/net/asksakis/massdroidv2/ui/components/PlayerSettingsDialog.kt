@@ -1,5 +1,7 @@
 package net.asksakis.massdroidv2.ui.components
 
+import net.asksakis.massdroidv2.ui.shared.localizedText
+
 import android.util.Log
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
@@ -330,7 +332,7 @@ fun PlayerSettingsDialog(
                 // The type and gap of an AlertDialog title, so this dialog's heading
                 // matches every other dialog in the app.
                 Text(
-                    "Player settings",
+                    localizedText("Player settings"),
                     style = MaterialTheme.typography.headlineSmall,
                     modifier = Modifier
                         .padding(horizontal = SETTINGS_ROW_INSET)
@@ -383,7 +385,7 @@ fun PlayerSettingsDialog(
                     OutlinedTextField(
                         value = name,
                         onValueChange = { name = it },
-                        label = { Text("Player name") },
+                        label = { Text(localizedText("Player name")) },
                         singleLine = true,
                         modifier = Modifier
                             .fillMaxWidth()
@@ -525,7 +527,7 @@ fun PlayerSettingsDialog(
                     horizontalArrangement = Arrangement.End,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    MdTextButton(onClick = onDismiss) { Text("Cancel") }
+                    MdTextButton(onClick = onDismiss) { Text(localizedText("Cancel")) }
                     MdTextButton(
                         onClick = {
                             val values = mutableMapOf<String, Any>()
@@ -574,7 +576,7 @@ fun PlayerSettingsDialog(
                             onDismiss()
                         },
                         enabled = !isLoading
-                    ) { Text("Save") }
+                    ) { Text(localizedText("Save")) }
                 }
             }
         }
@@ -874,7 +876,7 @@ private fun DelayStepperControl(
                 contentPadding = androidx.compose.foundation.layout.PaddingValues(
                     horizontal = 6.dp, vertical = 0.dp
                 )
-            ) { Text("Reset", style = MaterialTheme.typography.labelMedium) }
+            ) { Text(localizedText("Reset"), style = MaterialTheme.typography.labelMedium) }
             RepeatingIconButton(
                 onClick = onDecrement,
                 enabled = valueMs > minValue,
@@ -970,12 +972,12 @@ internal fun SyncDelayControl(
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Text(
-                    "earlier",
+                    localizedText("earlier"),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Text(
-                    "later",
+                    localizedText("later"),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -1015,7 +1017,7 @@ internal fun SyncDelayControl(
                 contentPadding = androidx.compose.foundation.layout.PaddingValues(
                     horizontal = 6.dp, vertical = 0.dp
                 )
-            ) { Text("Reset", style = MaterialTheme.typography.labelMedium) }
+            ) { Text(localizedText("Reset"), style = MaterialTheme.typography.labelMedium) }
         }
     }
 }
@@ -1044,7 +1046,7 @@ internal fun SyncErrorGraph(samples: List<SendspinManager.SyncSample>) {
 
     Column(modifier = Modifier.fillMaxWidth()) {
         Text(
-            text = "Sync convergence",
+            text = localizedText("Sync convergence"),
             style = labelStyle,
             color = labelColor,
             modifier = Modifier.padding(bottom = 4.dp)
@@ -1114,13 +1116,13 @@ internal fun SyncErrorGraph(samples: List<SendspinManager.SyncSample>) {
 
             // Labels
             Text(
-                text = "+${rangeMs.toInt()}",
+                text = localizedText("+${rangeMs.toInt()}"),
                 style = labelStyle,
                 color = labelColor,
                 modifier = Modifier.align(Alignment.TopStart)
             )
             Text(
-                text = "-${rangeMs.toInt()}",
+                text = localizedText("-${rangeMs.toInt()}"),
                 style = labelStyle,
                 color = labelColor,
                 modifier = Modifier.align(Alignment.BottomStart)
@@ -1128,7 +1130,7 @@ internal fun SyncErrorGraph(samples: List<SendspinManager.SyncSample>) {
             latest?.let {
                 val errColor = if (kotlin.math.abs(it.errorMs) < SYNC_WARN_MS) labelColor else badColor
                 Text(
-                    text = "${"%.1f".format(it.errorMs)} ms",
+                    text = localizedText("${")%.1f".format(it.errorMs)} ms",
                     style = labelStyle,
                     color = errColor,
                     modifier = Modifier.align(Alignment.CenterEnd)
@@ -1202,7 +1204,7 @@ private fun LocalSyncRow(acoustic: AcousticCalibrationCoordinator) {
                 val others = calibrations.keys.filter { it != routeKey }.map(::outputNameForRouteKey).sorted()
                 if (others.isNotEmpty()) {
                     Text(
-                        "Also calibrated: ${others.joinToString()}",
+                        localizedText("Also calibrated: ${others.joinToString()}"),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -1266,10 +1268,10 @@ private fun OutputCalibrationRow(
         modifier = Modifier.fillMaxWidth()
     ) {
         Column(modifier = Modifier.weight(1f)) {
-            Text("Calibration", style = MaterialTheme.typography.bodyLarge)
+            Text(localizedText("Calibration"), style = MaterialTheme.typography.bodyLarge)
             correctionMs?.let {
                 Text(
-                    "$it ms",
+                    localizedText("$it ms"),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -1277,7 +1279,7 @@ private fun OutputCalibrationRow(
         }
         Row(verticalAlignment = Alignment.CenterVertically) {
             if (calibrated && onReset != null) {
-                MdTextButton(onClick = onReset) { Text("Reset") }
+                MdTextButton(onClick = onReset) { Text(localizedText("Reset")) }
             }
             if (onCalibrate != null) {
                 MdTextButton(onClick = onCalibrate) {
