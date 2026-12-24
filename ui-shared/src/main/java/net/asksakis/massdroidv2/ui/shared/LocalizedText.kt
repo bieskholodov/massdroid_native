@@ -155,5 +155,11 @@ private val russian = mapOf(
     "Smart Listening" to "Умное обучение",
     "Player name" to "Имя плеера",
     "The name of this TV in Music Assistant and in the apps that control it." to "Имя этого телевизора в Music Assistant и приложениях управления.",
-    "Server" to "Сервер"
+    "Server" to "Сервер",
+    "Recent Favorite Tracks" to "Недавние избранные треки",
+    "Recent Favorite Albums" to "Недавние избранные альбомы",
+    "Albums You Might Like" to "Альбомы, которые могут вам понравиться",
+    "Artists You Might Like" to "Исполнители, которые могут вам понравиться",
+    "Nothing playing" to "Ничего не воспроизводится",
+    "Playing" to "Воспроизводится"
 )
