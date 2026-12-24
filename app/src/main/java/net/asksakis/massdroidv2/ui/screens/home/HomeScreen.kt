@@ -351,7 +351,7 @@ fun HomeScreen(
                                         )
                                     }
                                     is DiscoverSection.AlbumSection -> {
-                                        SectionHeader(section.title)
+                                        SectionHeader(localizedText(section.title))
                                         AlbumRow(
                                             albums = section.albums,
                                             onAlbumClick = onAlbumClick,
@@ -495,7 +495,7 @@ private fun SmartMixFab(
         }
     }
 
-    val displayLabel = displayMessage ?: "Smart Mix"
+    val displayLabel = localizedText(displayMessage ?: "Smart Mix")
     // A compact button still opens out for a message, which is short-lived and is the only
     // way the result of a build reaches the screen.
     val expanded = !compact || displayMessage != null
