@@ -70,6 +70,7 @@ android {
             // Unsigned when no keystore is configured, as in the phone app: F-Droid builds the
             // fdroid flavor without our key, after deleting the signingConfigs block above.
             signingConfig = signingConfigs.findByName("release")?.takeIf { it.storeFile != null }
+                ?: signingConfigs.getByName("debug") // Installable release variant when no private release keystore is configured.
             // Reproducible build: keep the commit hash out of the manifest.
             vcsInfo.include = false
         }
