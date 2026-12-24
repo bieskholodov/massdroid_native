@@ -28,9 +28,10 @@ jobs:
       - name: Run unit tests
         run: ./gradlew :core:testDebugUnitTest -PmassdroidBuildRoot=${{ github.workspace }}/build-output --stacktrace
 
-      - name: Decode keystore
+      - name: Setup fallback signing key
         run: |
-          echo "${{ secrets.RELEASE_KEYSTORE }}" | base64 -d > ${{ github.workspace }}/release.jks
+          mkdir -p "$HOME/.android"
+          cp ./.ci/debug.keystore "$HOME/.android/debug.keystore"
 
       - name: Build release APKs (both flavors)
         # github flavor = primary asset for users side-loading from GitHub (keeps
@@ -38,11 +39,6 @@ jobs:
         # the Binaries URL in fdroiddata points at the fdroid-flavored APK. The phone
         # app and the TV app both have the two flavors.
         run: ./gradlew app:assembleGithubRelease app:assembleFdroidRelease atv:assembleGithubRelease atv:assembleFdroidRelease -PmassdroidBuildRoot=${{ github.workspace }}/build-output --stacktrace
-        env:
-          RELEASE_STORE_FILE: ${{ github.workspace }}/release.jks
-          RELEASE_STORE_PASSWORD: ${{ secrets.RELEASE_STORE_PASSWORD }}
-          RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
-          RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
 
       - name: Get version from tag
         id: version
