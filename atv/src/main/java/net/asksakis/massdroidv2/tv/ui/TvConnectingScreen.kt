@@ -1,5 +1,7 @@
 package net.asksakis.massdroidv2.tv.ui
 
+import net.asksakis.massdroidv2.ui.shared.localizedText
+
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -31,7 +33,7 @@ fun TvConnectingScreen(server: String, onChangeServer: () -> Unit) {
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Text("Connecting to Music Assistant", style = MaterialTheme.typography.headlineMedium)
+            Text(localizedText("Connecting to Music Assistant"), style = MaterialTheme.typography.headlineMedium)
             if (server.isNotBlank()) {
                 Spacer(Modifier.height(8.dp))
                 Text(
@@ -47,7 +49,7 @@ fun TvConnectingScreen(server: String, onChangeServer: () -> Unit) {
                 onClick = onChangeServer,
                 modifier = Modifier.focusRequester(changeServerFocus).pointerClick(onClick = onChangeServer)
             ) {
-                Text("Change server")
+                Text(localizedText("Change server"))
             }
         }
     }
