@@ -1,5 +1,7 @@
 package net.asksakis.massdroidv2.ui.screens.library
 
+import net.asksakis.massdroidv2.ui.shared.localizedText
+
 import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import net.asksakis.massdroidv2.ui.components.TABLET_DETAIL_ART_FRACTION
 import net.asksakis.massdroidv2.ui.components.TabletDetailArtMaxWidth
@@ -356,7 +358,7 @@ private fun ArtistHeader(
     if (artistBlocked) {
         Spacer(modifier = Modifier.height(6.dp))
         Text(
-            text = "Artist blocked",
+            text = localizedText("Artist blocked"),
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.error
         )
@@ -414,7 +416,7 @@ private fun LazyListScope.ArtistContentItems(
     if (similarArtists.isNotEmpty()) {
         item {
             Text(
-                "Similar Artists",
+                localizedText("Similar Artists"),
                 style = MaterialTheme.typography.titleMedium,
                 modifier = Modifier.padding(16.dp)
             )
@@ -538,7 +540,7 @@ private fun ArtistTracksHeader(viewModel: ArtistDetailViewModel, onShowPlaySheet
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
-            "Top Tracks",
+            localizedText("Top Tracks"),
             style = MaterialTheme.typography.titleMedium
         )
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -548,7 +550,7 @@ private fun ArtistTracksHeader(viewModel: ArtistDetailViewModel, onShowPlaySheet
             ) {
                 Icon(Icons.Default.PlayArrow, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(modifier = Modifier.width(4.dp))
-                Text("Play All", style = MaterialTheme.typography.labelMedium)
+                Text(localizedText("Play All"), style = MaterialTheme.typography.labelMedium)
             }
             MdTextButton(
                 onClick = onShowPlaySheet,
@@ -572,7 +574,7 @@ private fun ArtistTracksPlaySheet(viewModel: ArtistDetailViewModel, onDismiss: (
         Column(modifier = Modifier.padding(bottom = 32.dp)) {
             ListItem(
                 colors = SheetDefaults.listItemColors(),
-                headlineContent = { Text("Add to Queue") },
+                headlineContent = { Text(localizedText("Add to Queue")) },
                 modifier = Modifier.clickable {
                     viewModel.playAllTracks(option = "add")
                     onDismiss()
@@ -580,7 +582,7 @@ private fun ArtistTracksPlaySheet(viewModel: ArtistDetailViewModel, onDismiss: (
             )
             ListItem(
                 colors = SheetDefaults.listItemColors(),
-                headlineContent = { Text("Play Next") },
+                headlineContent = { Text(localizedText("Play Next")) },
                 modifier = Modifier.clickable {
                     viewModel.playAllTracks(option = "next")
                     onDismiss()
