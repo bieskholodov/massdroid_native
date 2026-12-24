@@ -1,5 +1,7 @@
 package net.asksakis.massdroidv2.tv.ui
 
+import net.asksakis.massdroidv2.ui.shared.localizedText
+
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -58,7 +60,7 @@ fun TvSettingsScreen(
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 64.dp, vertical = 56.dp)
         ) {
-            Text("Settings", style = MaterialTheme.typography.headlineMedium)
+            Text(localizedText("Settings"), style = MaterialTheme.typography.headlineMedium)
 
             Spacer(Modifier.height(36.dp))
             ServerSection(serverLabel = serverLabel, onChangeServer = onChangeServer)
@@ -72,10 +74,10 @@ fun TvSettingsScreen(
             )
 
             Spacer(Modifier.height(36.dp))
-            Text("Audio quality", style = MaterialTheme.typography.titleMedium)
+            Text(localizedText("Audio quality"), style = MaterialTheme.typography.titleMedium)
             Spacer(Modifier.height(4.dp))
             Text(
-                "Smart uses lossless FLAC on Wi-Fi / Ethernet. Force FLAC or PCM for lossless, Opus to save bandwidth.",
+                localizedText("Smart uses lossless FLAC on Wi-Fi / Ethernet. Force FLAC or PCM for lossless, Opus to save bandwidth."),
                 style = MaterialTheme.typography.bodyMedium,
                 color = androidx.tv.material3.LocalContentColor.current.copy(alpha = 0.7f)
             )
@@ -110,7 +112,7 @@ fun TvSettingsScreen(
 /** Smart Listening, worded as on the phone's Settings. The whole row toggles it. */
 @Composable
 private fun LearningSection(enabled: Boolean, onToggle: (Boolean) -> Unit) {
-    Text("Learning", style = MaterialTheme.typography.titleMedium)
+    Text(localizedText("Learning"), style = MaterialTheme.typography.titleMedium)
     Spacer(Modifier.height(12.dp))
     val toggle = { onToggle(!enabled) }
     Surface(
@@ -123,7 +125,7 @@ private fun LearningSection(enabled: Boolean, onToggle: (Boolean) -> Unit) {
             modifier = Modifier.padding(horizontal = 20.dp, vertical = 14.dp)
         ) {
             Column(modifier = Modifier.weight(1f)) {
-                Text("Smart Listening", style = MaterialTheme.typography.titleMedium)
+                Text(localizedText("Smart Listening"), style = MaterialTheme.typography.titleMedium)
                 Spacer(Modifier.height(4.dp))
                 Text(
                     if (enabled) {
@@ -189,10 +191,10 @@ private fun PlayerNameSection(
         }
     }
 
-    Text("Player name", style = MaterialTheme.typography.titleMedium)
+    Text(localizedText("Player name"), style = MaterialTheme.typography.titleMedium)
     Spacer(Modifier.height(4.dp))
     Text(
-        "The name of this TV in Music Assistant and in the apps that control it.",
+        localizedText("The name of this TV in Music Assistant and in the apps that control it."),
         style = MaterialTheme.typography.bodyMedium,
         color = MaterialTheme.colorScheme.onSurfaceVariant
     )
@@ -240,13 +242,13 @@ private fun UpdatesSection(version: String, canCheck: Boolean, status: UpdateChe
     Text(if (canCheck) "Updates" else "Version", style = MaterialTheme.typography.titleMedium)
     Spacer(Modifier.height(4.dp))
     Text(
-        "MassDroid TV $version",
+        localizedText("MassDroid TV $version"),
         style = MaterialTheme.typography.bodyMedium,
         color = MaterialTheme.colorScheme.onSurfaceVariant
     )
     // As text: a TV usually has no browser to open it in.
     Text(
-        "Privacy policy: ${AppLinks.PRIVACY_POLICY_URL.removePrefix("https://")}",
+        localizedText("Privacy policy: ${AppLinks.PRIVACY_POLICY_URL.removePrefix(")https://")}",
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant
     )
@@ -282,7 +284,7 @@ private fun UpdatesSection(version: String, canCheck: Boolean, status: UpdateChe
 @Composable
 private fun ServerSection(serverLabel: String, onChangeServer: () -> Unit) {
     val changeServerFocus = rememberInitialFocus()
-    Text("Server", style = MaterialTheme.typography.titleMedium)
+    Text(localizedText("Server"), style = MaterialTheme.typography.titleMedium)
     if (serverLabel.isNotBlank()) {
         Spacer(Modifier.height(4.dp))
         Text(
@@ -296,6 +298,6 @@ private fun ServerSection(serverLabel: String, onChangeServer: () -> Unit) {
         onClick = onChangeServer,
         modifier = Modifier.focusRequester(changeServerFocus).pointerClick(onClick = onChangeServer)
     ) {
-        Text("Change server")
+        Text(localizedText("Change server"))
     }
 }
