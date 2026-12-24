@@ -1,6 +1,5 @@
 package net.asksakis.massdroidv2.ui.components
 
-import net.asksakis.massdroidv2.ui.shared.localizedText
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
