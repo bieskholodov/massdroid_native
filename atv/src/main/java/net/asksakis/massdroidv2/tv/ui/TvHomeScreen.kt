@@ -1,5 +1,7 @@
 package net.asksakis.massdroidv2.tv.ui
 
+import net.asksakis.massdroidv2.ui.shared.localizedText
+
 import android.widget.Toast
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.ui.graphics.Brush
@@ -198,7 +200,7 @@ fun TvHomeScreen(
             }
             if (sections.isEmpty() && isLoading) {
                 Text(
-                    "Loading recommendations\u2026",
+                    localizedText("Loading recommendations\u2026"),
                     style = MaterialTheme.typography.bodyLarge,
                     color = LocalContentColor.current.copy(alpha = 0.7f),
                     modifier = Modifier.padding(horizontal = EDGE)
