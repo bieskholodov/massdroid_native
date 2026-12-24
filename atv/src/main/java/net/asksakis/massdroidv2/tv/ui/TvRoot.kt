@@ -183,6 +183,10 @@ fun TvRoot(
                     route = "nowplaying/{playerId}",
                     arguments = listOf(navArgument("playerId") { type = NavType.StringType })
                 ) {
+                    // BACK from the full Now Playing screen must return to the screen
+                    // that opened it (usually the browse/home screen or mini player).
+                    // The screen's own BackHandler remains available for dismissing its undo notice.
+                    BackHandler { nav.popBackStack() }
                     TvNowPlayingScreen(onOpenQueue = { nav.navigate("queue") })
                 }
                 composable("queue") { TvQueueScreen(onBack = { nav.popBackStack() }) }
