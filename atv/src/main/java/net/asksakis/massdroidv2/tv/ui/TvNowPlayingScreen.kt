@@ -288,6 +288,14 @@ fun TvNowPlayingScreen(
                             if (playing) "Pause" else "Play",
                             modifier = Modifier.focusRequester(playFocus)
                         ) { viewModel.playPause() }
+                        // Keep Favorite beside the transport controls: OK on Play/Pause must
+                        // continue to control playback, while D-pad navigation can focus Favorite.
+                        TransportIcon(
+                            if (isFavorite) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
+                            if (isFavorite) "Убрать из избранного" else "Добавить в избранное",
+                            active = isFavorite,
+                            enabled = canFavorite
+                        ) { viewModel.toggleFavorite() }
                         TransportIcon(Icons.Filled.SkipNext, "Next", enabled = skip.next) { viewModel.next() }
                         TransportIcon(
                             if (repeatMode == RepeatMode.ONE) Icons.Filled.RepeatOne else Icons.Filled.Repeat,
@@ -303,12 +311,6 @@ fun TvNowPlayingScreen(
                         horizontalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterHorizontally),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        TransportIcon(
-                            if (isFavorite) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
-                            if (isFavorite) "Убрать из избранного" else "Добавить в избранное",
-                            active = isFavorite,
-                            enabled = canFavorite
-                        ) { viewModel.toggleFavorite() }
                         TransportIcon(Icons.Filled.ThumbDown, "Not for me") { viewModel.dislikeCurrentTrack() }
                         TransportIcon(Icons.Filled.MusicNote, "Lyrics", active = lyricsShown) { viewModel.toggleLyrics() }
                         if (volumeShown) {
