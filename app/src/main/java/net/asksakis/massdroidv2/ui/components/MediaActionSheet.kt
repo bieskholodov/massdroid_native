@@ -1,5 +1,7 @@
 package net.asksakis.massdroidv2.ui.components
 
+import net.asksakis.massdroidv2.ui.shared.localizedText
+
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -124,7 +126,7 @@ fun MediaActionSheet(
             // Play Now
             ListItem(
                 colors = SheetDefaults.listItemColors(),
-                headlineContent = { Text("Play Now") },
+                headlineContent = { Text(localizedText("Play Now")) },
                 leadingContent = { Icon(Icons.Default.PlayArrow, contentDescription = null) },
                 modifier = Modifier.clickable {
                     onPlayNow()
@@ -135,7 +137,7 @@ fun MediaActionSheet(
             // Play on Speaker
             ListItem(
                 colors = SheetDefaults.listItemColors(),
-                headlineContent = { Text("Play on Speaker") },
+                headlineContent = { Text(localizedText("Play on Speaker")) },
                 leadingContent = { Icon(Icons.Default.Speaker, contentDescription = null) },
                 trailingContent = {
                     Icon(
@@ -179,8 +181,8 @@ fun MediaActionSheet(
             if (onPlayNext != null) {
                 ListItem(
                     colors = SheetDefaults.listItemColors(),
-                    headlineContent = { Text("Play Next") },
-                    supportingContent = { Text("Insert after current track") },
+                    headlineContent = { Text(localizedText("Play Next")) },
+                    supportingContent = { Text(localizedText("Insert after current track")) },
                     leadingContent = { Icon(Icons.Default.SkipNext, contentDescription = null) },
                     modifier = Modifier.clickable {
                         onPlayNext()
@@ -193,7 +195,7 @@ fun MediaActionSheet(
             if (onMarkPlayed != null) {
                 ListItem(
                     colors = SheetDefaults.listItemColors(),
-                    headlineContent = { Text("Mark as played") },
+                    headlineContent = { Text(localizedText("Mark as played")) },
                     leadingContent = { Icon(Icons.Default.CheckCircle, contentDescription = null) },
                     modifier = Modifier.clickable {
                         onMarkPlayed()
@@ -204,7 +206,7 @@ fun MediaActionSheet(
             if (onMarkUnplayed != null) {
                 ListItem(
                     colors = SheetDefaults.listItemColors(),
-                    headlineContent = { Text("Mark as unplayed") },
+                    headlineContent = { Text(localizedText("Mark as unplayed")) },
                     leadingContent = { Icon(Icons.Default.RadioButtonUnchecked, contentDescription = null) },
                     modifier = Modifier.clickable {
                         onMarkUnplayed()
@@ -216,7 +218,7 @@ fun MediaActionSheet(
             // Add to Queue
             ListItem(
                 colors = SheetDefaults.listItemColors(),
-                headlineContent = { Text("Add to Queue") },
+                headlineContent = { Text(localizedText("Add to Queue")) },
                 leadingContent = {
                     @Suppress("DEPRECATION")
                     Icon(Icons.Default.QueueMusic, contentDescription = null)
@@ -231,7 +233,7 @@ fun MediaActionSheet(
             if (onStartRadio != null) {
                 ListItem(
                     colors = SheetDefaults.listItemColors(),
-                    headlineContent = { Text("Start Radio") },
+                    headlineContent = { Text(localizedText("Start Radio")) },
                     leadingContent = { Icon(Icons.Default.Radio, contentDescription = null) },
                     modifier = Modifier.clickable {
                         onStartRadio()
@@ -290,7 +292,7 @@ fun MediaActionSheet(
             if (onViewInfo != null) {
                 ListItem(
                     colors = SheetDefaults.listItemColors(),
-                    headlineContent = { Text("View Info") },
+                    headlineContent = { Text(localizedText("View Info")) },
                     leadingContent = {
                         Icon(Icons.Default.Info, contentDescription = null)
                     },
@@ -327,7 +329,7 @@ fun MediaActionSheet(
                 ListItem(
                     colors = SheetDefaults.listItemColors(),
                     headlineContent = {
-                        Text("Delete", color = MaterialTheme.colorScheme.error)
+                        Text(localizedText("Delete"), color = MaterialTheme.colorScheme.error)
                     },
                     leadingContent = {
                         Icon(

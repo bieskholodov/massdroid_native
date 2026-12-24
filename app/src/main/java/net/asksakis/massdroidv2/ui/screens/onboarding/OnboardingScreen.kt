@@ -1,5 +1,7 @@
 package net.asksakis.massdroidv2.ui.screens.onboarding
 
+import net.asksakis.massdroidv2.ui.shared.localizedText
+
 import android.app.Activity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.LocalActivity
@@ -149,7 +151,7 @@ private fun WelcomeStep(onStart: () -> Unit) {
         )
         Spacer(Modifier.height(4.dp))
         Text(
-            text = "Your music, in every room",
+            text = localizedText("Your music, in every room"),
             style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -172,16 +174,16 @@ private fun WelcomeStep(onStart: () -> Unit) {
             )
         }
         Spacer(Modifier.height(48.dp))
-        MdButton(onClick = onStart, modifier = Modifier.fillMaxWidth()) { Text("Get started") }
+        MdButton(onClick = onStart, modifier = Modifier.fillMaxWidth()) { Text(localizedText("Get started")) }
         Spacer(Modifier.height(16.dp))
         Text(
-            text = "MassDroid works with your own Music Assistant server.",
+            text = localizedText("MassDroid works with your own Music Assistant server."),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center
         )
         MdTextButton(onClick = { launchCustomTab(context, AppLinks.MUSIC_ASSISTANT_URL) }) {
-            Text("What's Music Assistant?")
+            Text(localizedText("What's Music Assistant?"))
         }
     }
 }

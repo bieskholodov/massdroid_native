@@ -1,5 +1,7 @@
 package net.asksakis.massdroidv2.tv.ui
 
+import net.asksakis.massdroidv2.ui.shared.localizedText
+
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -50,6 +52,8 @@ import androidx.compose.material.icons.filled.Shuffle
 import androidx.compose.material.icons.filled.SkipNext
 import androidx.compose.material.icons.filled.SkipPrevious
 import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -130,6 +134,8 @@ fun TvNowPlayingScreen(
         label = "cover"
     )
     val lyricsShown by viewModel.lyricsShown.collectAsStateWithLifecycle()
+    val isFavorite by viewModel.isFavorite.collectAsStateWithLifecycle()
+    val canFavorite by viewModel.canFavorite.collectAsStateWithLifecycle()
     val volumeShown by viewModel.volumeShown.collectAsStateWithLifecycle()
     val lyrics by viewModel.lyrics.collectAsStateWithLifecycle()
     val playFocus = remember { FocusRequester() }
@@ -240,7 +246,7 @@ fun TvNowPlayingScreen(
                     )
                     Spacer(Modifier.height(12.dp))
                     Text(
-                        media?.title?.takeIf { it.isNotBlank() } ?: "Nothing playing",
+                        media?.title?.takeIf { it.isNotBlank() } ?: localizedText("Nothing playing"),
                         style = MaterialTheme.typography.headlineMedium,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis
@@ -282,6 +288,14 @@ fun TvNowPlayingScreen(
                             if (playing) "Pause" else "Play",
                             modifier = Modifier.focusRequester(playFocus)
                         ) { viewModel.playPause() }
+                        // Keep Favorite beside the transport controls: OK on Play/Pause must
+                        // continue to control playback, while D-pad navigation can focus Favorite.
+                        TransportIcon(
+                            if (isFavorite) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
+                            if (isFavorite) "Убрать из избранного" else "Добавить в избранное",
+                            active = isFavorite,
+                            enabled = canFavorite
+                        ) { viewModel.toggleFavorite() }
                         TransportIcon(Icons.Filled.SkipNext, "Next", enabled = skip.next) { viewModel.next() }
                         TransportIcon(
                             if (repeatMode == RepeatMode.ONE) Icons.Filled.RepeatOne else Icons.Filled.Repeat,
@@ -309,7 +323,7 @@ fun TvNowPlayingScreen(
                             )
                             TransportIcon(Icons.Filled.Remove, "Volume down") { viewModel.volumeDown() }
                             Text(
-                                "${player?.let(::shownVolume) ?: 0}%",
+                                localizedText("${player?.let(::shownVolume) ?: 0}%"),
                                 style = MaterialTheme.typography.bodyLarge,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -387,7 +401,7 @@ private fun OutputDelayDialog(
                 sliderFocus = sliderFocus,
                 modifier = Modifier.padding(24.dp).width(OPTIONS_DIALOG_WIDTH)
             ) {
-                Button(onClick = onDismiss, modifier = Modifier.pointerClick(onClick = onDismiss)) { Text("Done") }
+                Button(onClick = onDismiss, modifier = Modifier.pointerClick(onClick = onDismiss)) { Text(localizedText("Done")) }
             }
         }
     }
@@ -510,9 +524,9 @@ private fun LyricsPanel(lyrics: TvLyrics, elapsed: () -> Double, modifier: Modif
     val messageColor = MaterialTheme.colorScheme.onSurfaceVariant
     Box(modifier = modifier, contentAlignment = Alignment.Center) {
         when (lyrics) {
-            TvLyrics.Loading -> Text("Loading lyrics\u2026", style = messageStyle, color = messageColor)
-            TvLyrics.None -> Text("No lyrics available", style = messageStyle, color = messageColor)
-            TvLyrics.Failed -> Text("Couldn't load the lyrics", style = messageStyle, color = messageColor)
+            TvLyrics.Loading -> Text(localizedText("Loading lyrics\u2026"), style = messageStyle, color = messageColor)
+            TvLyrics.None -> Text(localizedText("No lyrics available"), style = messageStyle, color = messageColor)
+            TvLyrics.Failed -> Text(localizedText("Couldn't load the lyrics"), style = messageStyle, color = messageColor)
             is TvLyrics.Ready -> when (val content = lyrics.content) {
                 is LyricsProvider.LyricsContent.Synced -> {
                     val lines = remember(content) { content.parsedLines.map { SyncedLyricLine(it.timeMs, it.text) } }
@@ -536,7 +550,7 @@ private fun LyricsPanel(lyrics: TvLyrics, elapsed: () -> Double, modifier: Modif
                     visibleLines = PLAIN_LYRICS_LINES
                 )
                 LyricsProvider.LyricsContent.None ->
-                    Text("No lyrics available", style = messageStyle, color = messageColor)
+                    Text(localizedText("No lyrics available"), style = messageStyle, color = messageColor)
             }
         }
     }
@@ -575,7 +589,7 @@ private fun TvNoticeBar(
                     .onFocusChanged { onUndoFocusChanged(it.isFocused) }
                     .pointerClick(onClick = onUndo)
             ) {
-                Text("Undo")
+                Text(localizedText("Undo"))
             }
         } else {
             Spacer(Modifier.width(12.dp))

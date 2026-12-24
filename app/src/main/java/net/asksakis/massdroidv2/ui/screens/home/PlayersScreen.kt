@@ -1,5 +1,7 @@
 package net.asksakis.massdroidv2.ui.screens.home
 
+import net.asksakis.massdroidv2.ui.shared.localizedText
+
 import net.asksakis.massdroidv2.ui.components.centeredMaxWidth
 import net.asksakis.massdroidv2.ui.components.contentMaxWidth
 import net.asksakis.massdroidv2.ui.components.MdButton
@@ -509,7 +511,7 @@ private fun PlayersHeader(
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
         Text(
-            text = "$totalPlayers players · $activePlayers active · $groups groups · $assignedRooms rooms",
+            text = localizedText("$totalPlayers players · $activePlayers active · $groups groups · $assignedRooms rooms"),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.weight(1f, fill = false)
@@ -754,7 +756,7 @@ private fun PlayerListItem(
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = "${volumeSliderValue.toInt()}%",
+                    text = localizedText("${volumeSliderValue.toInt()}%"),
                     style = MaterialTheme.typography.labelMedium,
                     color = accentColor,
                     textAlign = TextAlign.End
@@ -845,7 +847,7 @@ private fun GroupMemberVolumeRow(
         )
         Spacer(modifier = Modifier.width(8.dp))
         Text(
-            text = "${volume.toInt()}%",
+            text = localizedText("${volume.toInt()}%"),
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.End
@@ -942,7 +944,7 @@ private fun PlayerQueueSheet(
                 // --- Config ---
                 ListItem(
                     colors = SheetDefaults.listItemColors(),
-                    headlineContent = { Text("Player Settings") },
+                    headlineContent = { Text(localizedText("Player Settings")) },
                     leadingContent = {
                         Icon(Icons.Default.Tune, contentDescription = null)
                     },
@@ -951,7 +953,7 @@ private fun PlayerQueueSheet(
                 if (onConfigureRoom != null) {
                     ListItem(
                         colors = SheetDefaults.listItemColors(),
-                        headlineContent = { Text("Configure Room") },
+                        headlineContent = { Text(localizedText("Configure Room")) },
                         leadingContent = {
                             Icon(Icons.Default.MeetingRoom, contentDescription = null)
                         },
@@ -967,7 +969,7 @@ private fun PlayerQueueSheet(
                 if (otherPlayers.isNotEmpty()) {
                     ListItem(
                         colors = SheetDefaults.listItemColors(),
-                        headlineContent = { Text("Transfer Queue") },
+                        headlineContent = { Text(localizedText("Transfer Queue")) },
                         leadingContent = {
                             Icon(Icons.Default.SwapHoriz, contentDescription = null)
                         },
@@ -980,7 +982,7 @@ private fun PlayerQueueSheet(
                 if (player.currentMedia?.uri != null) {
                     ListItem(
                         colors = SheetDefaults.listItemColors(),
-                        headlineContent = { Text("Start Song Radio") },
+                        headlineContent = { Text(localizedText("Start Song Radio")) },
                         leadingContent = {
                             Icon(Icons.Default.Radio, contentDescription = null)
                         },
@@ -992,7 +994,7 @@ private fun PlayerQueueSheet(
                 }
                 ListItem(
                     colors = SheetDefaults.listItemColors(),
-                    headlineContent = { Text("Clear Queue") },
+                    headlineContent = { Text(localizedText("Clear Queue")) },
                     leadingContent = {
                         Icon(Icons.Default.DeleteSweep, contentDescription = null)
                     },
@@ -1019,7 +1021,7 @@ private fun PlayerQueueSheet(
                     if (canSyncSpeakers) {
                         ListItem(
                             colors = SheetDefaults.listItemColors(),
-                            headlineContent = { Text("Sync speakers...") },
+                            headlineContent = { Text(localizedText("Sync speakers...")) },
                             leadingContent = {
                                 Icon(Icons.Default.GraphicEq, contentDescription = null)
                             },
@@ -1034,8 +1036,8 @@ private fun PlayerQueueSheet(
                     if (onWriteNfcTag != null) {
                         ListItem(
                             colors = SheetDefaults.listItemColors(),
-                            headlineContent = { Text("Write NFC tag...") },
-                            supportingContent = { Text("Tap the tag to bring the music here") },
+                            headlineContent = { Text(localizedText("Write NFC tag...")) },
+                            supportingContent = { Text(localizedText("Tap the tag to bring the music here")) },
                             leadingContent = {
                                 Icon(Icons.Default.Nfc, contentDescription = null)
                             },
@@ -1048,10 +1050,10 @@ private fun PlayerQueueSheet(
                     if (onBreakSync != null) {
                         ListItem(
                             colors = SheetDefaults.listItemColors(),
-                            headlineContent = { Text("Break sync") },
+                            headlineContent = { Text(localizedText("Break sync")) },
                             supportingContent = {
                                 Text(
-                                    "Leave the sendspin sync group",
+                                    localizedText("Leave the sendspin sync group"),
                                     style = MaterialTheme.typography.bodySmall
                                 )
                             },
@@ -1094,7 +1096,7 @@ private fun PlayerQueueSheet(
                             colors = SheetDefaults.listItemColors(),
                             headlineContent = {
                                 Text(
-                                    "Delete Group",
+                                    localizedText("Delete Group"),
                                     color = MaterialTheme.colorScheme.error
                                 )
                             },
@@ -1116,7 +1118,7 @@ private fun PlayerQueueSheet(
                 ListItem(
                     colors = SheetDefaults.listItemColors(),
                     headlineContent = {
-                        Text("Transfer queue to", style = MaterialTheme.typography.labelMedium)
+                        Text(localizedText("Transfer queue to"), style = MaterialTheme.typography.labelMedium)
                     },
                         leadingContent = {
                             MdIconButton(onClick = { showTransferList = false }) {
@@ -1228,7 +1230,7 @@ private fun IconPickerDialog(
             }
         },
         confirmButton = {
-            MdTextButton(onClick = onDismiss) { Text("Cancel") }
+            MdTextButton(onClick = onDismiss) { Text(localizedText("Cancel")) }
         }
     )
 }
@@ -1249,7 +1251,7 @@ private fun ConnectingIndicator() {
             )
             Spacer(modifier = Modifier.height(16.dp))
             Text(
-                text = "Connecting...",
+                text = localizedText("Connecting..."),
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -1287,7 +1289,7 @@ private fun ConnectionPrompt(
         )
         Spacer(modifier = Modifier.height(24.dp))
         MdButton(onClick = onSettings) {
-            Text("Configure Server")
+            Text(localizedText("Configure Server"))
         }
     }
 }

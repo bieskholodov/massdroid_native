@@ -1,5 +1,7 @@
 package net.asksakis.massdroidv2.ui.screens.home
 
+import net.asksakis.massdroidv2.ui.shared.localizedText
+
 import net.asksakis.massdroidv2.ui.components.LaunchedWhileVisible
 import net.asksakis.massdroidv2.ui.components.MiniPlayerGeometry
 import androidx.compose.ui.unit.Dp
@@ -340,7 +342,7 @@ fun HomeScreen(
                             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                 when (section) {
                                     is DiscoverSection.ArtistSection -> {
-                                        SectionHeader(section.title)
+                                        SectionHeader(localizedText(section.title))
                                         ArtistRow(
                                             artists = section.artists,
                                             onArtistClick = onArtistClick,
@@ -349,7 +351,7 @@ fun HomeScreen(
                                         )
                                     }
                                     is DiscoverSection.AlbumSection -> {
-                                        SectionHeader(section.title)
+                                        SectionHeader(localizedText(section.title))
                                         AlbumRow(
                                             albums = section.albums,
                                             onAlbumClick = onAlbumClick,
@@ -440,7 +442,7 @@ private fun EmptyStateView(onConfigureServer: () -> Unit) {
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                "Not connected to Music Assistant",
+                localizedText("Not connected to Music Assistant"),
                 style = MaterialTheme.typography.bodyLarge
             )
             Spacer(modifier = Modifier.height(16.dp))
@@ -493,7 +495,7 @@ private fun SmartMixFab(
         }
     }
 
-    val displayLabel = displayMessage ?: "Smart Mix"
+    val displayLabel = localizedText(displayMessage ?: "Smart Mix")
     // A compact button still opens out for a message, which is short-lived and is the only
     // way the result of a build reaches the screen.
     val expanded = !compact || displayMessage != null
@@ -699,14 +701,14 @@ private fun ConnectionStatusDialog(
 
                 if (avgMs != null) {
                     Text(
-                        text = "Roundtrip: avg ${avgMs}ms",
+                        text = localizedText("Roundtrip: avg ${avgMs}ms"),
                         style = MaterialTheme.typography.bodyMedium
                     )
                 }
 
                 if (probeState.failedSamples > 0) {
                     Text(
-                        text = "Failed samples: ${probeState.failedSamples}",
+                        text = localizedText("Failed samples: ${probeState.failedSamples}"),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -807,20 +809,20 @@ private fun ConnectionLatencyGraph(samples: List<Long>) {
         }
 
         Text(
-            text = "${maxSample.toInt()}",
+            text = localizedText("${maxSample.toInt()}"),
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.align(Alignment.TopStart)
         )
         Text(
-            text = "${minSample}",
+            text = localizedText("${minSample}"),
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.align(Alignment.BottomStart)
         )
         currentSample?.let {
             Text(
-                text = "${it}ms",
+                text = localizedText("${it}ms"),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.align(Alignment.CenterEnd)
@@ -857,7 +859,7 @@ private fun RadioStartOverlay(genre: String) {
             )
             Spacer(modifier = Modifier.height(20.dp))
             Text(
-                text = "Tuning into $genre Radio",
+                text = localizedText("Tuning into $genre Radio"),
                 style = MaterialTheme.typography.headlineSmall,
                 color = MaterialTheme.colorScheme.onSurface,
                 textAlign = TextAlign.Center,
@@ -902,7 +904,7 @@ private fun SmartMixOverlay() {
             )
             Spacer(modifier = Modifier.height(20.dp))
             Text(
-                text = "Creating Smart Mix",
+                text = localizedText("Creating Smart Mix"),
                 style = MaterialTheme.typography.headlineSmall,
                 color = MaterialTheme.colorScheme.onSurface,
                 textAlign = TextAlign.Center,
@@ -963,6 +965,7 @@ private val SCAFFOLD_FAB_SPACING = 16.dp
  */
 @Composable
 private fun SearchEntryField(onClick: () -> Unit) {
+    val isRussian = LocalConfiguration.current.locales[0]?.language == "ru"
     Surface(
         onClick = onClick,
         shape = MaterialTheme.shapes.extraLarge,
@@ -970,7 +973,7 @@ private fun SearchEntryField(onClick: () -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .height(SearchFieldDefaults.Height)
-            .semantics { contentDescription = if (LocalConfiguration.current.locales[0]?.language == "ru") "Поиск" else "Search" }
+            .semantics { contentDescription = if (isRussian) "Поиск" else "Search" }
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
@@ -984,7 +987,7 @@ private fun SearchEntryField(onClick: () -> Unit) {
                 tint = MaterialTheme.colorScheme.onSurfaceVariant
             )
             Text(
-                text = "Search",
+                text = localizedText("Search"),
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )

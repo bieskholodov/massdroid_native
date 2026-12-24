@@ -1,5 +1,6 @@
 package net.asksakis.massdroidv2.tv.ui
 
+
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.Person
@@ -28,6 +29,7 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Surface
 import androidx.tv.material3.Text
 import net.asksakis.massdroidv2.domain.model.SortOption
+import net.asksakis.massdroidv2.ui.shared.localizedText
 import net.asksakis.massdroidv2.domain.model.sortOptionsFor
 
 /** Full server library browse: category chips + a paginated grid of everything. */
@@ -81,7 +83,7 @@ fun TvBrowseScreen(
     }
 
     TvGridScreen(
-        title = "Browse",
+        title = localizedText("Browse"),
         onSort = { showSortDialog = true },
         header = {
             Row(
@@ -98,7 +100,7 @@ fun TvBrowseScreen(
                 // Provider folder tree (RadioBrowser, ORF, Filesystem...), the MA UI "Browse".
                 // Not a flat category, so it opens its own drill-down screen.
                 CategoryChip(
-                    "Folders",
+                    localizedText("Folders"),
                     selected = false,
                     modifier = Modifier.focusRequester(foldersFocus),
                     onClick = openFolders

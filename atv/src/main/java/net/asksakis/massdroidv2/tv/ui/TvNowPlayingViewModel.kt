@@ -173,6 +173,14 @@ class TvNowPlayingViewModel @Inject constructor(
     /** Selected queue state (shuffle/repeat live here, per MA). */
     val queueState: StateFlow<QueueState?> = playerRepository.queueState
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+    val canFavorite: StateFlow<Boolean> = queueState
+        .map { it?.currentItem?.track?.mediaType == MediaType.TRACK }
+        .distinctUntilChanged()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
+    val isFavorite: StateFlow<Boolean> = queueState
+        .map { it?.currentItem?.track?.favorite == true }
+        .distinctUntilChanged()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
 
     /** A few words about the playing album, or its artist ([AboutTextResolver.follow]). */
     val about: StateFlow<AboutText> = aboutTextResolver
@@ -224,6 +232,31 @@ class TvNowPlayingViewModel @Inject constructor(
 
     /** A short message for the screen to show, such as a dislike that could not be saved. */
     val notice: SharedFlow<String> = _notice.asSharedFlow()
+
+    /** Toggle the currently playing track in Music Assistant favourites. */
+    fun toggleFavorite() {
+        val track = playerRepository.queueState.value?.currentItem?.track ?: return
+        if (track.mediaType != MediaType.TRACK) {
+            _notice.tryEmit("Only music tracks can be added to favourites here")
+            return
+        }
+        val newFavorite = !track.favorite
+        viewModelScope.launch {
+            try {
+                // Update the heart immediately; restore the previous state if the server rejects it.
+                playerRepository.updateCurrentTrackFavorite(newFavorite)
+                musicRepository.setFavorite(track.uri, MediaType.TRACK, track.itemId, newFavorite)
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.w(TAG, "toggleFavorite failed: ${e.message}")
+                if (playerRepository.queueState.value?.currentItem?.track?.uri == track.uri) {
+                    playerRepository.updateCurrentTrackFavorite(track.favorite)
+                }
+                _notice.tryEmit("Couldn't save favourite")
+            }
+        }
+    }
 
     /** "Not for me": the shared [TrackDisliker] records it and skips past the track. */
     fun dislikeCurrentTrack() {

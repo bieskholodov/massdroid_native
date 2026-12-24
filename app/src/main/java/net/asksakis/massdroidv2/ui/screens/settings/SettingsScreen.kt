@@ -1,5 +1,7 @@
 package net.asksakis.massdroidv2.ui.screens.settings
 
+import net.asksakis.massdroidv2.ui.shared.localizedText
+
 import net.asksakis.massdroidv2.ui.components.centeredMaxWidth
 import net.asksakis.massdroidv2.ui.components.contentMaxWidth
 import net.asksakis.massdroidv2.ui.components.LabeledSlider
@@ -461,7 +463,7 @@ private fun PhoneAsSpeakerScreen(viewModel: SettingsViewModel, modifier: Modifie
             }
         } else {
             Text(
-                "Connect to your Music Assistant server first to enable Phone as speaker.",
+                localizedText("Connect to your Music Assistant server first to enable Phone as speaker."),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(horizontal = SETTINGS_ROW_INSET, vertical = 16.dp)
@@ -570,7 +572,7 @@ private fun AboutHero() {
             style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.SemiBold)
         )
         Text(
-            text = "${net.asksakis.massdroidv2.BuildConfig.VERSION_NAME} " +
+            text = localizedText("${net.asksakis.massdroidv2.BuildConfig.VERSION_NAME} ") +
                 "(${net.asksakis.massdroidv2.BuildConfig.VERSION_CODE})",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -591,7 +593,7 @@ private fun SupportButton(context: android.content.Context) {
     ) {
         Icon(Icons.Filled.Coffee, contentDescription = null, modifier = Modifier.size(18.dp))
         Spacer(Modifier.width(8.dp))
-        Text("Buy me a coffee")
+        Text(localizedText("Buy me a coffee"))
     }
 }
 
@@ -1376,7 +1378,7 @@ private fun CarAudioSection(viewModel: SettingsViewModel) {
         }
         if (hasBtPerm && displayDevices.isEmpty()) {
             Text(
-                "No paired Bluetooth audio devices found.",
+                localizedText("No paired Bluetooth audio devices found."),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(vertical = 8.dp)
@@ -1505,7 +1507,7 @@ private fun SyncProbeResultDialog(outcome: SyncProbeOutcome, onDismiss: () -> Un
     fun ms(us: Long): String = "%+.1f ms".format(us / 1000.0)
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Group sync") },
+        title = { Text(localizedText("Group sync")) },
         text = {
             when (outcome) {
                 is SyncProbeOutcome.Failure -> Text(outcome.reason)
@@ -1515,9 +1517,9 @@ private fun SyncProbeResultDialog(outcome: SyncProbeOutcome, onDismiss: () -> Un
                     val detail = MaterialTheme.typography.bodySmall
                     val detailColor = MaterialTheme.colorScheme.onSurfaceVariant
                     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Text("This phone should play at ${ms(model.expectedLagUs)}.")
+                        Text(localizedText("This phone should play at ${ms(model.expectedLagUs)}."))
                         if (result.analysis.peaks.isEmpty()) {
-                            Text("No speaker matched the stream.")
+                            Text(localizedText("No speaker matched the stream."))
                         }
                         result.analysis.peaks.forEach { peak ->
                             Text("Speaker at ${ms(peak.lagUs)}, strength ${"%.2f".format(peak.strength)}")
@@ -1527,18 +1529,18 @@ private fun SyncProbeResultDialog(outcome: SyncProbeOutcome, onDismiss: () -> Un
                             style = detail, color = detailColor
                         )
                         Text(
-                            "Headroom ${model.headroomUs / 1000} ms, sync delay ${model.syncDelayUs / 1000} ms, " +
+                            localizedText("Headroom ${model.headroomUs / 1000} ms, sync delay ${model.syncDelayUs / 1000} ms, ") +
                                 "acoustic correction ${model.acousticCorrectionUs / 1000} ms.",
                             style = detail, color = detailColor
                         )
                         Text(
-                            "Output latency ${model.reportedOutputLatencyUs / 1000} ms reported, " +
+                            localizedText("Output latency ${model.reportedOutputLatencyUs / 1000} ms reported, ") +
                                 "${model.fullOutputLatencyUs / 1000} ms full. " +
                                 "Native drift ${model.nativeDriftUs / 1000.0} ms.",
                             style = detail, color = detailColor
                         )
                         Text(
-                            "${model.codec} ${model.sampleRate} Hz, microphone ${result.micSource}, " +
+                            localizedText("${model.codec} ${model.sampleRate} Hz, microphone ${result.micSource}, ") +
                                 "timestamp spread ${result.micTimestampSpreadUs / 1000.0} ms, " +
                                 "${result.analysis.overlapUs / 1000} ms analysed.",
                             style = detail, color = detailColor
@@ -1547,7 +1549,7 @@ private fun SyncProbeResultDialog(outcome: SyncProbeOutcome, onDismiss: () -> Un
                 }
             }
         },
-        confirmButton = { MdTextButton(onClick = onDismiss) { Text("Close") } }
+        confirmButton = { MdTextButton(onClick = onDismiss) { Text(localizedText("Close")) } }
     )
 }
 
@@ -1565,7 +1567,7 @@ private fun UpdateAvailableDialog(
     val fileSizeMb = updateInfo.fileSizeBytes / (1024 * 1024)
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Update available") },
+        title = { Text(localizedText("Update available")) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text("Version ${updateInfo.version} is available${if (fileSizeMb > 0) " (${fileSizeMb} MB)" else ""}.")
@@ -1579,10 +1581,10 @@ private fun UpdateAvailableDialog(
         // Not a SettingsConfirmDialog, because the release notes do not fit its one
         // sentence, but the same buttons: the action and Cancel.
         confirmButton = {
-            MdTextButton(onClick = onConfirm, enabled = !busy) { Text("Install") }
+            MdTextButton(onClick = onConfirm, enabled = !busy) { Text(localizedText("Install")) }
         },
         dismissButton = {
-            MdTextButton(onClick = onDismiss, enabled = !busy) { Text("Cancel") }
+            MdTextButton(onClick = onDismiss, enabled = !busy) { Text(localizedText("Cancel")) }
         }
     )
 }

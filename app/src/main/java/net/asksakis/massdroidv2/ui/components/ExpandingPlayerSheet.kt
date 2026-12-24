@@ -1,5 +1,6 @@
 package net.asksakis.massdroidv2.ui.components
 
+
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing

@@ -1,5 +1,7 @@
 package net.asksakis.massdroidv2.tv.ui
 
+import net.asksakis.massdroidv2.ui.shared.localizedText
+
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
@@ -225,7 +227,7 @@ private fun ColumnScope.TvServerList(
         runCatching { firstFocus.requestFocus() }
     }
 
-    Text("Choose your server", style = MaterialTheme.typography.titleLarge)
+    Text(localizedText("Choose your server"), style = MaterialTheme.typography.titleLarge)
     var first = true
     fun focusModifier(): Modifier = if (first) {
         first = false
@@ -242,7 +244,7 @@ private fun ColumnScope.TvServerList(
         found.isNotEmpty() -> found.forEach { row -> TvServerButton(row, focusModifier()) { onPick(row) } }
         searching -> {
             Text(
-                "Looking for Music Assistant on this network",
+                localizedText("Looking for Music Assistant on this network"),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -250,22 +252,22 @@ private fun ColumnScope.TvServerList(
         }
         else -> {
             // The search goes on in the background, and a server it finds replaces this.
-            Text("No server found on this network", style = MaterialTheme.typography.bodyLarge)
+            Text(localizedText("No server found on this network"), style = MaterialTheme.typography.bodyLarge)
             Text(
-                "Servers are found only on the same network as Music Assistant. " +
+                localizedText("Servers are found only on the same network as Music Assistant. ") +
                     "Away from home or on a VPN, use Other server.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             Spacer(Modifier.height(8.dp))
             Button(onClick = picker::searchAgain, modifier = focusModifier().pointerClick(onClick = picker::searchAgain)) {
-                Text("Search again")
+                Text(localizedText("Search again"))
             }
         }
     }
     Spacer(Modifier.height(8.dp))
     Button(onClick = onOther, modifier = focusModifier().pointerClick(onClick = onOther)) {
-        Text("Other server")
+        Text(localizedText("Other server"))
     }
 }
 
@@ -381,7 +383,7 @@ private fun ColumnScope.TvSignIn(
         Button(
             onClick = onChangeServer,
             modifier = Modifier.focusRequester(changeFocus).pointerClick(onClick = onChangeServer)
-        ) { Text("Change server") }
+        ) { Text(localizedText("Change server")) }
         if (server.check is ServerCheck.Problem) {
             val again = {
                 retried = true
@@ -390,7 +392,7 @@ private fun ColumnScope.TvSignIn(
             Button(
                 onClick = again,
                 modifier = Modifier.focusRequester(tryAgainFocus).pointerClick(onClick = again)
-            ) { Text("Try again") }
+            ) { Text(localizedText("Try again")) }
         }
     }
 
@@ -409,10 +411,10 @@ private fun ColumnScope.TvSignIn(
                 .fillMaxWidth()
                 .focusRequester(continueFocus)
                 .pointerClick(enabled = !connecting, onClick = continueAs)
-        ) { Text("Continue as $name") }
+        ) { Text(localizedText("Continue as $name")) }
         Spacer(Modifier.height(12.dp))
         Text(
-            "Or sign in with another account:",
+            localizedText("Or sign in with another account:"),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -435,7 +437,7 @@ private fun ColumnScope.TvSignIn(
         ) { Text(if (oauthInProgress) "Waiting for sign in" else "Sign in with Home Assistant") }
         Spacer(Modifier.height(6.dp))
         Text(
-            "or with your Music Assistant account",
+            localizedText("or with your Music Assistant account"),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -515,13 +517,13 @@ private fun TvHomeAssistantPage(url: String, signIn: SignInController) {
                         Button(
                             onClick = again,
                             modifier = Modifier.focusRequester(firstButton).pointerClick(onClick = again)
-                        ) { Text("Retry") }
+                        ) { Text(localizedText("Retry")) }
                     }
                     Button(
                         onClick = cancel,
                         modifier = (if (retry == null) Modifier.focusRequester(firstButton) else Modifier)
                             .pointerClick(onClick = cancel)
-                    ) { Text("Cancel") }
+                    ) { Text(localizedText("Cancel")) }
                 }
             }
         }
@@ -546,7 +548,7 @@ private fun ColumnScope.TvOtherServer(picker: ServerPicker, onUsed: () -> Unit, 
     LaunchedEffect(input) { picker.checkTyped(input) }
     LaunchedEffect(Unit) { runCatching { fieldFocus.requestFocus() } }
 
-    Text("Other server", style = MaterialTheme.typography.titleLarge)
+    Text(localizedText("Other server"), style = MaterialTheme.typography.titleLarge)
     Spacer(Modifier.height(16.dp))
     TvTextField(
         "Server address", input.address, KeyboardType.Uri, ImeAction.Done, onImeAction = moveDown,
@@ -565,11 +567,11 @@ private fun ColumnScope.TvOtherServer(picker: ServerPicker, onUsed: () -> Unit, 
             Unit
         }
         Button(onClick = use, modifier = Modifier.pointerClick(onClick = use)) {
-            Text("Use ${address.substringBeforeLast(':')}, port ${address.substringAfterLast(':')}")
+            Text(localizedText("Use ${address.substringBeforeLast(':')}, port ${address.substringAfterLast(':')}"))
         }
     }
     Spacer(Modifier.height(16.dp))
-    Text("Connection", style = MaterialTheme.typography.titleSmall)
+    Text(localizedText("Connection"), style = MaterialTheme.typography.titleSmall)
     Spacer(Modifier.height(8.dp))
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         TvPortChip("MA port", choice == PortChoice.MUSIC_ASSISTANT) {
@@ -596,7 +598,7 @@ private fun ColumnScope.TvOtherServer(picker: ServerPicker, onUsed: () -> Unit, 
         }
         Spacer(Modifier.height(6.dp))
         Text(
-            "Music Assistant itself uses 8095",
+            localizedText("Music Assistant itself uses 8095"),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -606,9 +608,9 @@ private fun ColumnScope.TvOtherServer(picker: ServerPicker, onUsed: () -> Unit, 
         val found = check is ServerCheck.Found
         val use = { if (picker.useTyped()) onUsed() }
         Button(onClick = use, enabled = found, modifier = Modifier.pointerClick(enabled = found, onClick = use)) {
-            Text("Use this server")
+            Text(localizedText("Use this server"))
         }
-        Button(onClick = onBack, modifier = Modifier.pointerClick(onClick = onBack)) { Text("Back") }
+        Button(onClick = onBack, modifier = Modifier.pointerClick(onClick = onBack)) { Text(localizedText("Back")) }
     }
 }
 
@@ -633,10 +635,10 @@ private fun OnboardingIntro(modifier: Modifier = Modifier) {
     Column(modifier = modifier) {
         TvLogo(Modifier.size(LOGO_SIZE))
         Spacer(Modifier.height(20.dp))
-        Text("Connect to Music Assistant", style = MaterialTheme.typography.headlineMedium)
+        Text(localizedText("Connect to Music Assistant"), style = MaterialTheme.typography.headlineMedium)
         Spacer(Modifier.height(8.dp))
         Text(
-            "Choose your Music Assistant server, then sign in.",
+            localizedText("Choose your Music Assistant server, then sign in."),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )

@@ -1,5 +1,7 @@
 package net.asksakis.massdroidv2.ui.components
 
+import net.asksakis.massdroidv2.ui.shared.localizedText
+
 import android.app.Activity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -141,7 +143,7 @@ fun SearchingForServers(modifier: Modifier = Modifier) {
         CircularProgressIndicator(modifier = Modifier.size(16.dp), strokeWidth = 2.dp)
         Spacer(Modifier.width(12.dp))
         Text(
-            text = "Looking for Music Assistant on this network",
+            text = localizedText("Looking for Music Assistant on this network"),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -155,7 +157,7 @@ fun SearchingForServers(modifier: Modifier = Modifier) {
 @Composable
 fun NoServerFound(onSearchAgain: () -> Unit, modifier: Modifier = Modifier, largeTarget: Boolean = false) {
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text("No server found on this network", style = MaterialTheme.typography.bodyLarge)
+        Text(localizedText("No server found on this network"), style = MaterialTheme.typography.bodyLarge)
         Text(
             text = NO_SERVER_FOUND_HINT,
             style = MaterialTheme.typography.bodyMedium,
@@ -170,7 +172,7 @@ fun NoServerFound(onSearchAgain: () -> Unit, modifier: Modifier = Modifier, larg
                 Modifier.padding(top = 4.dp)
             }
         ) {
-            Text("Search again")
+            Text(localizedText("Search again"))
         }
     }
 }
@@ -225,15 +227,15 @@ private fun Modifier.longPressable(onLongPress: () -> Unit, onClick: () -> Unit)
 private fun ForgetServerDialog(name: String, onConfirm: () -> Unit, onDismiss: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Forget this server?") },
+        title = { Text(localizedText("Forget this server?")) },
         text = {
             Text(
-                "MassDroid forgets $name and the sign-in it saved for it. " +
+                localizedText("MassDroid forgets $name and the sign-in it saved for it. ") +
                     "To use it again, sign in with your username and password."
             )
         },
-        confirmButton = { MdTextButton(onClick = onConfirm) { Text("Forget") } },
-        dismissButton = { MdTextButton(onClick = onDismiss) { Text("Cancel") } }
+        confirmButton = { MdTextButton(onClick = onConfirm) { Text(localizedText("Forget")) } },
+        dismissButton = { MdTextButton(onClick = onDismiss) { Text(localizedText("Cancel")) } }
     )
 }
 
@@ -264,9 +266,9 @@ fun ChosenServerCard(
                 ServerCheckLine(server.check)
             }
             Column(horizontalAlignment = Alignment.End) {
-                MdTextButton(onClick = onChange) { Text("Change server") }
+                MdTextButton(onClick = onChange) { Text(localizedText("Change server")) }
                 if (server.check is ServerCheck.Problem) {
-                    MdTextButton(onClick = onCheckAgain) { Text("Try again") }
+                    MdTextButton(onClick = onCheckAgain) { Text(localizedText("Try again")) }
                 }
             }
         }
@@ -284,7 +286,7 @@ fun ServerCheckLine(check: ServerCheck, idleText: String? = null) {
             CircularProgressIndicator(modifier = Modifier.size(12.dp), strokeWidth = 2.dp)
             Spacer(Modifier.width(8.dp))
             Text(
-                "Looking for Music Assistant",
+                localizedText("Looking for Music Assistant"),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -298,7 +300,7 @@ fun ServerCheckLine(check: ServerCheck, idleText: String? = null) {
             )
             Spacer(Modifier.width(6.dp))
             Text(
-                "Music Assistant ${check.version}",
+                localizedText("Music Assistant ${check.version}"),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -358,8 +360,8 @@ fun OtherServerForm(
         OutlinedTextField(
             value = input.address,
             onValueChange = { input = input.withAddress(it) },
-            label = { Text("Server address") },
-            placeholder = { Text("homeassistant.local") },
+            label = { Text(localizedText("Server address")) },
+            placeholder = { Text(localizedText("homeassistant.local")) },
             singleLine = true,
             isError = check is ServerCheck.Problem,
             supportingText = { ServerCheckLine(check, idleText = "For example homeassistant.local or 192.168.1.20") },
@@ -378,10 +380,10 @@ fun OtherServerForm(
                     input = ServerAddressInput.fromUrl(url)
                 }
             ) {
-                Text("Use ${address.substringBeforeLast(':')}, port ${address.substringAfterLast(':')}")
+                Text(localizedText("Use ${address.substringBeforeLast(':')}, port ${address.substringAfterLast(':')}"))
             }
         }
-        Text("Connection", style = MaterialTheme.typography.titleSmall)
+        Text(localizedText("Connection"), style = MaterialTheme.typography.titleSmall)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
             PortChip("MA port", choice == PortChoice.MUSIC_ASSISTANT) {
                 customPicked = false
@@ -406,9 +408,9 @@ fun OtherServerForm(
                     customPicked = true
                     input = input.withPort(typed.filter(Char::isDigit).take(PORT_DIGITS))
                 },
-                label = { Text("Port") },
+                label = { Text(localizedText("Port")) },
                 singleLine = true,
-                supportingText = { Text("Music Assistant itself uses 8095") },
+                supportingText = { Text(localizedText("Music Assistant itself uses 8095")) },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                 modifier = Modifier.fillMaxWidth()
             )
@@ -417,7 +419,7 @@ fun OtherServerForm(
             onClick = onUse,
             enabled = check is ServerCheck.Found,
             modifier = Modifier.fillMaxWidth()
-        ) { Text("Use this server") }
+        ) { Text(localizedText("Use this server")) }
     }
 }
 
@@ -509,7 +511,7 @@ fun SignInStep(
                 onClick = { signIn.continueAs(server, saved) }
             )
             Text(
-                text = "Or sign in with another account:",
+                text = localizedText("Or sign in with another account:"),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -572,15 +574,15 @@ internal fun HomeAssistantSignIn(inProgress: Boolean, onClick: () -> Unit) {
                 color = MaterialTheme.colorScheme.onPrimary
             )
             Spacer(modifier = Modifier.width(8.dp))
-            Text("Waiting for sign in")
+            Text(localizedText("Waiting for sign in"))
         } else {
             Icon(Icons.Default.Home, contentDescription = null)
             Spacer(modifier = Modifier.width(8.dp))
-            Text("Sign in with Home Assistant")
+            Text(localizedText("Sign in with Home Assistant"))
         }
     }
     Text(
-        text = "or with your Music Assistant account",
+        text = localizedText("or with your Music Assistant account"),
         style = MaterialTheme.typography.labelSmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = Modifier.fillMaxWidth(),
@@ -599,7 +601,7 @@ private fun CredentialFields(
     OutlinedTextField(
         value = username,
         onValueChange = onUsernameChange,
-        label = { Text("Username") },
+        label = { Text(localizedText("Username")) },
         singleLine = true,
         leadingIcon = { Icon(Icons.Default.Person, contentDescription = null) },
         modifier = Modifier.fillMaxWidth()
@@ -608,7 +610,7 @@ private fun CredentialFields(
     OutlinedTextField(
         value = password,
         onValueChange = onPasswordChange,
-        label = { Text("Password") },
+        label = { Text(localizedText("Password")) },
         singleLine = true,
         leadingIcon = { Icon(Icons.Default.Lock, contentDescription = null) },
         visualTransformation = if (showPassword) VisualTransformation.None
@@ -641,11 +643,11 @@ private fun SignInButton(connecting: Boolean, onClick: () -> Unit) {
                 strokeWidth = 2.dp
             )
             Spacer(modifier = Modifier.width(8.dp))
-            Text("Connecting")
+            Text(localizedText("Connecting"))
         } else {
             Icon(Icons.AutoMirrored.Filled.Login, contentDescription = null)
             Spacer(modifier = Modifier.width(8.dp))
-            Text("Sign in")
+            Text(localizedText("Sign in"))
         }
     }
 }
@@ -660,7 +662,7 @@ private fun ContinueAsButton(name: String, connecting: Boolean, onClick: () -> U
     ) {
         Icon(Icons.Default.Person, contentDescription = null)
         Spacer(modifier = Modifier.width(8.dp))
-        Text("Continue as $name")
+        Text(localizedText("Continue as $name"))
     }
 }
 

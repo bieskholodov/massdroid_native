@@ -1,5 +1,7 @@
 package net.asksakis.massdroidv2.ui.components
 
+import net.asksakis.massdroidv2.ui.shared.localizedText
+
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
@@ -58,7 +60,7 @@ fun SleepTimerSheet(
                             selected = false,
                             onClick = { onStart(min); onDismiss() },
                             label = {
-                                Text("$min min", modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
+                                Text(localizedText("$min min"), modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
                             },
                             modifier = chipModifier
                         )
@@ -73,7 +75,7 @@ fun SleepTimerSheet(
                             selected = false,
                             onClick = { onStart(min); onDismiss() },
                             label = {
-                                Text("$min min", modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
+                                Text(localizedText("$min min"), modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
                             },
                             modifier = chipModifier
                         )
@@ -87,7 +89,7 @@ fun SleepTimerSheet(
             ) {
                 AssistChip(
                     onClick = { showTimePicker = true },
-                    label = { Text("Custom time", style = MaterialTheme.typography.titleSmall) },
+                    label = { Text(localizedText("Custom time"), style = MaterialTheme.typography.titleSmall) },
                     leadingIcon = {
                         Icon(Icons.Default.Schedule, contentDescription = null, modifier = Modifier.size(16.dp))
                     }
@@ -99,7 +101,7 @@ fun SleepTimerSheet(
                     onClick = { onCancel(); onDismiss() },
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text("Cancel Timer", color = MaterialTheme.colorScheme.error)
+                    Text(localizedText("Cancel Timer"), color = MaterialTheme.colorScheme.error)
                 }
             }
 
@@ -124,7 +126,7 @@ private fun SleepTimerPickerDialog(
     val pickerState = rememberTimePickerState(initialHour = 1, initialMinute = 0, is24Hour = true)
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Set Sleep Timer") },
+        title = { Text(localizedText("Set Sleep Timer")) },
         text = {
             Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                 TimePicker(state = pickerState)
@@ -134,8 +136,8 @@ private fun SleepTimerPickerDialog(
             MdTextButton(onClick = {
                 val totalMinutes = pickerState.hour * 60 + pickerState.minute
                 if (totalMinutes > 0) onSelect(totalMinutes)
-            }) { Text("OK") }
+            }) { Text(localizedText("OK")) }
         },
-        dismissButton = { MdTextButton(onClick = onDismiss) { Text("Cancel") } }
+        dismissButton = { MdTextButton(onClick = onDismiss) { Text(localizedText("Cancel")) } }
     )
 }

@@ -1,5 +1,7 @@
 package net.asksakis.massdroidv2.ui.components
 
+import net.asksakis.massdroidv2.ui.shared.localizedText
+
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
@@ -133,7 +135,7 @@ fun MiniPlayer(
                 }
                 if (playerName.isNotBlank() && playerName != title) {
                     Text(
-                        text = "\uD83D\uDD0A $playerName",
+                        text = localizedText("\uD83D\uDD0A $playerName"),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.primary.copy(alpha = 0.6f),
                         maxLines = 1,

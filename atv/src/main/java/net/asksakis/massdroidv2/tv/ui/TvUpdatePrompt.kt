@@ -1,5 +1,7 @@
 package net.asksakis.massdroidv2.tv.ui
 
+import net.asksakis.massdroidv2.ui.shared.localizedText
+
 import android.content.ActivityNotFoundException
 import android.util.Log
 import androidx.compose.foundation.layout.Arrangement
@@ -81,11 +83,11 @@ private fun UpdateDialog(
     Dialog(onDismissRequest = onLater) {
         Surface(shape = RoundedCornerShape(16.dp)) {
             Column(modifier = Modifier.padding(24.dp).width(UPDATE_DIALOG_WIDTH)) {
-                Text("Update available", style = MaterialTheme.typography.titleLarge)
+                Text(localizedText("Update available"), style = MaterialTheme.typography.titleLarge)
                 Spacer(Modifier.height(8.dp))
                 val sizeMb = info.fileSizeBytes / BYTES_PER_MB
                 Text(
-                    "MassDroid TV ${info.version} is available" + if (sizeMb > 0) " ($sizeMb MB)." else ".",
+                    localizedText("MassDroid TV ${info.version} is available") + if (sizeMb > 0) " ($sizeMb MB)." else ".",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -93,7 +95,7 @@ private fun UpdateDialog(
                     Spacer(Modifier.height(16.dp))
                     entries.forEach { entry ->
                         Text(
-                            "• $entry",
+                            localizedText("• $entry"),
                             style = MaterialTheme.typography.bodySmall,
                             maxLines = 2,
                             overflow = TextOverflow.Ellipsis,
@@ -104,7 +106,7 @@ private fun UpdateDialog(
                 if (download is TvUpdateDownload.Failed) {
                     Spacer(Modifier.height(12.dp))
                     Text(
-                        "The download failed. Check the network and try again.",
+                        localizedText("The download failed. Check the network and try again."),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.error
                     )
@@ -131,7 +133,7 @@ private fun UpdateDialog(
                         enabled = !running,
                         modifier = Modifier.pointerClick(enabled = !running, onClick = onLater)
                     ) {
-                        Text("Later")
+                        Text(localizedText("Later"))
                     }
                 }
             }

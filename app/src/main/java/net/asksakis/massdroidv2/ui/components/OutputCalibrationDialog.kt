@@ -1,5 +1,7 @@
 package net.asksakis.massdroidv2.ui.components
 
+import net.asksakis.massdroidv2.ui.shared.localizedText
+
 import android.Manifest
 import android.content.Context
 import android.media.AudioManager
@@ -134,7 +136,7 @@ fun OutputCalibrationDialog(
             ) {
                 when (phase) {
                     OutputCalPhase.INSTRUCTIONS -> {
-                        Text("Measure how late $outputName plays, for tighter group sync.")
+                        Text(localizedText("Measure how late $outputName plays, for tighter group sync."))
                         Text(
                             when (target) {
                                 OutputCalibrationTarget.SPEAKER ->
@@ -158,7 +160,7 @@ fun OutputCalibrationDialog(
                             }
                         )
                         Text(
-                            "The microphone only measures the delay. The recording stays on the phone and is not kept.",
+                            localizedText("The microphone only measures the delay. The recording stays on the phone and is not kept."),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -177,7 +179,7 @@ fun OutputCalibrationDialog(
                         LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
                         current?.let {
                             Text(
-                                "%d:%02d".format(it.elapsedS / 60, it.elapsedS % 60),
+                                localizedText("%d:%02d").format(it.elapsedS / 60, it.elapsedS % 60),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -192,7 +194,7 @@ fun OutputCalibrationDialog(
                             Text(resultText)
                         }
                         Text(
-                            "Grouped playback now starts that much earlier on this output.",
+                            localizedText("Grouped playback now starts that much earlier on this output."),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -211,12 +213,12 @@ fun OutputCalibrationDialog(
         },
         confirmButton = {
             when (phase) {
-                OutputCalPhase.INSTRUCTIONS -> MdTextButton(onClick = { startMeasurement() }) { Text("Start") }
-                OutputCalPhase.RESULT -> MdTextButton(onClick = onDismiss) { Text("Done") }
-                OutputCalPhase.ERROR -> MdTextButton(onClick = { phase = OutputCalPhase.INSTRUCTIONS }) { Text("Retry") }
+                OutputCalPhase.INSTRUCTIONS -> MdTextButton(onClick = { startMeasurement() }) { Text(localizedText("Start")) }
+                OutputCalPhase.RESULT -> MdTextButton(onClick = onDismiss) { Text(localizedText("Done")) }
+                OutputCalPhase.ERROR -> MdTextButton(onClick = { phase = OutputCalPhase.INSTRUCTIONS }) { Text(localizedText("Retry")) }
                 OutputCalPhase.PERMISSION_DENIED -> MdTextButton(onClick = {
                     permissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
-                }) { Text("Allow microphone") }
+                }) { Text(localizedText("Allow microphone")) }
                 else -> {}
             }
         },
@@ -224,7 +226,7 @@ fun OutputCalibrationDialog(
         // cancels it, and the group's playback is resumed.
         dismissButton = {
             if (phase != OutputCalPhase.RESULT) {
-                MdTextButton(onClick = onDismiss) { Text("Cancel") }
+                MdTextButton(onClick = onDismiss) { Text(localizedText("Cancel")) }
             }
         }
     )

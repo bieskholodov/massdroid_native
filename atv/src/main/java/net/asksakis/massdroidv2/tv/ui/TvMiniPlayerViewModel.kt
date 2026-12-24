@@ -17,6 +17,8 @@ import net.asksakis.massdroidv2.data.sendspin.SendspinManager
 import net.asksakis.massdroidv2.data.sendspin.SyncState
 import net.asksakis.massdroidv2.data.websocket.ConnectionState
 import net.asksakis.massdroidv2.data.websocket.MaWebSocketClient
+import net.asksakis.massdroidv2.domain.model.MediaType
+import net.asksakis.massdroidv2.domain.repository.MusicRepository
 import net.asksakis.massdroidv2.domain.model.PlaybackState
 import net.asksakis.massdroidv2.domain.model.Player
 import net.asksakis.massdroidv2.playback.OfflinePlayPausePolicy
@@ -34,6 +36,7 @@ private const val TAG = "TvMiniPlayerVM"
 @HiltViewModel
 class TvMiniPlayerViewModel @Inject constructor(
     private val playerRepository: PlayerRepository,
+    private val musicRepository: MusicRepository,
     settingsRepository: SettingsRepository,
     private val volumeKeyController: VolumeKeyController,
     wsClient: MaWebSocketClient,
@@ -83,6 +86,34 @@ class TvMiniPlayerViewModel @Inject constructor(
     val volumeShown: StateFlow<Boolean> = combine(selectedPlayer, localPlayerId) { player, localId ->
         volumeKeyTarget(player, localId) is VolumeKeyTarget.RemotePlayer
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
+
+    /** Favourite state for the currently playing music track in the mini-player. */
+    val canFavorite: StateFlow<Boolean> = playerRepository.queueState
+        .map { it?.currentItem?.track?.mediaType == MediaType.TRACK }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
+
+    val isFavorite: StateFlow<Boolean> = playerRepository.queueState
+        .map { it?.currentItem?.track?.favorite == true }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
+
+    fun toggleFavorite() {
+        val track = playerRepository.queueState.value?.currentItem?.track ?: return
+        if (track.mediaType != MediaType.TRACK) return
+        val newFavorite = !track.favorite
+        viewModelScope.launch {
+            try {
+                playerRepository.updateCurrentTrackFavorite(newFavorite)
+                musicRepository.setFavorite(track.uri, MediaType.TRACK, track.itemId, newFavorite)
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.w(TAG, "toggleFavorite failed: ${e.message}")
+                if (playerRepository.queueState.value?.currentItem?.track?.uri == track.uri) {
+                    playerRepository.updateCurrentTrackFavorite(track.favorite)
+                }
+            }
+        }
+    }
 
     /** False when next would do nothing, for example on a radio alone in the queue. */
     val canNext: StateFlow<Boolean> = playerRepository.queueState

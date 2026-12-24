@@ -1,5 +1,7 @@
 package net.asksakis.massdroidv2.ui.components
 
+import net.asksakis.massdroidv2.ui.shared.localizedText
+
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
@@ -339,7 +341,7 @@ fun SettingsChoiceDialog(
             }
         },
         confirmButton = {
-            MdTextButton(onClick = onDismiss) { Text("Cancel") }
+            MdTextButton(onClick = onDismiss) { Text(localizedText("Cancel")) }
         }
     )
 }
@@ -374,7 +376,7 @@ fun SettingsConfirmDialog(
             ) { Text(confirmLabel) }
         },
         dismissButton = {
-            MdTextButton(onClick = onDismiss) { Text("Cancel") }
+            MdTextButton(onClick = onDismiss) { Text(localizedText("Cancel")) }
         }
     )
 }

@@ -1,5 +1,7 @@
 package net.asksakis.massdroidv2.ui.screens.settings
 
+import net.asksakis.massdroidv2.ui.shared.localizedText
+
 import net.asksakis.massdroidv2.ui.components.MdTextButton
 import net.asksakis.massdroidv2.ui.components.SETTINGS_ROW_INSET
 import net.asksakis.massdroidv2.ui.components.SETTINGS_SCREEN_BOTTOM_PADDING
@@ -199,7 +201,7 @@ fun ProximitySettingsScreen(
         AlertDialog(
             // A scan in progress cannot be stopped, so the dialog stays until it ends.
             onDismissRequest = { if (!isScanning) closeWizard() },
-            title = { Text("Calibrate rooms") },
+            title = { Text(localizedText("Calibrate rooms")) },
             text = {
                 Column(modifier = Modifier.fillMaxWidth()) {
                     config.rooms.forEach { room ->
@@ -218,16 +220,16 @@ fun ProximitySettingsScreen(
                     MdTextButton(
                         onClick = { viewModel.collectRoomSnapshot(nextRoom.id, nextRoom.name) {} },
                         enabled = !isScanning
-                    ) { Text("Scan") }
+                    ) { Text(localizedText("Scan")) }
                 } else {
                     MdTextButton(onClick = {
                         viewModel.applyTuning()
                         showTuningWizard = false
-                    }) { Text("Apply") }
+                    }) { Text(localizedText("Apply")) }
                 }
             },
             dismissButton = {
-                MdTextButton(onClick = closeWizard, enabled = !isScanning) { Text("Cancel") }
+                MdTextButton(onClick = closeWizard, enabled = !isScanning) { Text(localizedText("Cancel")) }
             }
         )
     }
@@ -235,7 +237,7 @@ fun ProximitySettingsScreen(
     tuningResult?.let { result ->
         AlertDialog(
             onDismissRequest = { viewModel.dismissTuningResult() },
-            title = { Text("Calibration results") },
+            title = { Text(localizedText("Calibration results")) },
             text = {
                 Column {
                     config.rooms.forEach { room ->
@@ -271,7 +273,7 @@ fun ProximitySettingsScreen(
             },
             confirmButton = {
                 // The results only report, so a single Close, as every informational dialog has.
-                MdTextButton(onClick = { viewModel.dismissTuningResult() }) { Text("Close") }
+                MdTextButton(onClick = { viewModel.dismissTuningResult() }) { Text(localizedText("Close")) }
             }
         )
     }
@@ -324,8 +326,8 @@ private fun TuningRoomRow(name: String, done: Boolean, scanning: Boolean) {
         Spacer(modifier = Modifier.width(12.dp))
         Text(name, modifier = Modifier.weight(1f))
         when {
-            done -> Text("Done", color = MaterialTheme.colorScheme.onSurfaceVariant)
-            scanning -> Text("Scanning", color = MaterialTheme.colorScheme.onSurfaceVariant)
+            done -> Text(localizedText("Done"), color = MaterialTheme.colorScheme.onSurfaceVariant)
+            scanning -> Text(localizedText("Scanning"), color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }
@@ -526,7 +528,7 @@ private fun TimePickerDialog(
     )
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Select time") },
+        title = { Text(localizedText("Select time")) },
         text = {
             Box(
                 modifier = Modifier.fillMaxWidth(),
@@ -537,10 +539,10 @@ private fun TimePickerDialog(
         },
         confirmButton = {
             MdTextButton(onClick = { onSelect(pickerState.hour * 60 + pickerState.minute) }) {
-                Text("OK")
+                Text(localizedText("OK"))
             }
         },
-        dismissButton = { MdTextButton(onClick = onDismiss) { Text("Cancel") } }
+        dismissButton = { MdTextButton(onClick = onDismiss) { Text(localizedText("Cancel")) } }
     )
 }
 
@@ -670,12 +672,12 @@ private fun UnavailableScreen(onBack: () -> Unit) {
             )
             Spacer(modifier = Modifier.height(16.dp))
             Text(
-                "Follow Me requires a device with Bluetooth support.",
+                localizedText("Follow Me requires a device with Bluetooth support."),
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             Spacer(modifier = Modifier.height(24.dp))
-            MdTextButton(onClick = onBack) { Text("Go back") }
+            MdTextButton(onClick = onBack) { Text(localizedText("Go back")) }
     }
 }
 

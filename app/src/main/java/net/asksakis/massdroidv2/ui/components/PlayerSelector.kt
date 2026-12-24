@@ -1,5 +1,7 @@
 package net.asksakis.massdroidv2.ui.components
 
+import net.asksakis.massdroidv2.ui.shared.localizedText
+
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -30,7 +32,7 @@ fun PlayerSelector(
     ) {
         Column {
             Text(
-                text = "Select Player",
+                text = localizedText("Select Player"),
                 style = MaterialTheme.typography.titleLarge,
                 modifier = Modifier.padding(
                     horizontal = SheetDefaults.HeaderHorizontalPadding,

@@ -1,5 +1,7 @@
 package net.asksakis.massdroidv2.tv.ui
 
+import net.asksakis.massdroidv2.ui.shared.localizedText
+
 import android.widget.Toast
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.ui.graphics.Brush
@@ -167,26 +169,26 @@ fun TvHomeScreen(
                 key(section.shelfKey) {
                     when (section) {
                         is DiscoverSection.AlbumSection -> ContentShelf(
-                            section.title,
+                            localizedText(section.title),
                             section.albums.map { MediaCardData(it.uri, it.imageUrl, it.name, it.artistNames) },
                             onClick = { viewModel.playMedia(it.uri) },
                             focusModifierFor = sectionFocus(section.title, focusModifierFor)
                         )
                         is DiscoverSection.ArtistSection -> ContentShelf(
-                            section.title,
+                            localizedText(section.title),
                             section.artists.map { MediaCardData(it.uri, it.imageUrl, it.name, null, it.itemId, it.provider) },
                             onClick = { onOpenArtist(it.itemId, it.provider) },
                             circular = true,
                             focusModifierFor = sectionFocus(section.title, focusModifierFor)
                         )
                         is DiscoverSection.PlaylistSection -> ContentShelf(
-                            section.title,
+                            localizedText(section.title),
                             section.playlists.map { MediaCardData(it.uri, it.imageUrl, it.name, null) },
                             onClick = { viewModel.playMedia(it.uri) },
                             focusModifierFor = sectionFocus(section.title, focusModifierFor)
                         )
                         is DiscoverSection.TrackSection -> ContentShelf(
-                            section.title,
+                            localizedText(section.title),
                             section.tracks.map { MediaCardData(it.uri, it.imageUrl, it.name, it.artistNames) },
                             onClick = { viewModel.playMedia(it.uri) },
                             focusModifierFor = sectionFocus(section.title, focusModifierFor)
@@ -198,7 +200,7 @@ fun TvHomeScreen(
             }
             if (sections.isEmpty() && isLoading) {
                 Text(
-                    "Loading recommendations\u2026",
+                    localizedText("Loading recommendations\u2026"),
                     style = MaterialTheme.typography.bodyLarge,
                     color = LocalContentColor.current.copy(alpha = 0.7f),
                     modifier = Modifier.padding(horizontal = EDGE)
@@ -232,10 +234,10 @@ private fun MixShelf(
     onGenreRadio: (String) -> Unit,
     focusModifierFor: (String) -> Modifier
 ) {
-    Shelf("Mixes") {
+    Shelf(localizedText("Mixes")) {
         item(key = SMART_MIX_KEY) {
             MixTile(
-                title = "Smart Mix",
+                title = localizedText("Smart Mix"),
                 subtitle = if (building == MixLauncher.Mix.SmartMix) "Building\u2026" else null,
                 colors = SMART_MIX_COLORS,
                 glow = SMART_MIX_GLOW,

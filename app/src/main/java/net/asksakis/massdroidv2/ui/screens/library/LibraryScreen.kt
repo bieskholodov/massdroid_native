@@ -1,5 +1,7 @@
 package net.asksakis.massdroidv2.ui.screens.library
 
+import net.asksakis.massdroidv2.ui.shared.localizedText
+
 import net.asksakis.massdroidv2.ui.components.MdSearchField
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
@@ -328,7 +330,7 @@ fun LibraryScreen(
                         tint = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     Spacer(modifier = Modifier.height(16.dp))
-                    Text("Not connected to Music Assistant", style = MaterialTheme.typography.bodyLarge)
+                    Text(localizedText("Not connected to Music Assistant"), style = MaterialTheme.typography.bodyLarge)
                 }
             }
         } else {
@@ -804,18 +806,18 @@ fun LibraryScreen(
     deletePlaylistTarget?.let { target ->
         AlertDialog(
             onDismissRequest = { deletePlaylistUri = null },
-            title = { Text("Delete Playlist") },
-            text = { Text("Delete \"${target.title}\"?") },
+            title = { Text(localizedText("Delete Playlist")) },
+            text = { Text(localizedText("Delete \"${target.title}\"?")) },
             confirmButton = {
                 MdTextButton(onClick = {
                     viewModel.removeFromLibrary(MediaType.PLAYLIST, target.itemId, target.uri)
                     deletePlaylistUri = null
                 }) {
-                    Text("Delete", color = MaterialTheme.colorScheme.error)
+                    Text(localizedText("Delete"), color = MaterialTheme.colorScheme.error)
                 }
             },
             dismissButton = {
-                MdTextButton(onClick = { deletePlaylistUri = null }) { Text("Cancel") }
+                MdTextButton(onClick = { deletePlaylistUri = null }) { Text(localizedText("Cancel")) }
             }
         )
     }
@@ -824,12 +826,12 @@ fun LibraryScreen(
         var playlistName by remember { mutableStateOf("") }
         AlertDialog(
             onDismissRequest = { showCreatePlaylistDialog = false },
-            title = { Text("New Playlist") },
+            title = { Text(localizedText("New Playlist")) },
             text = {
                 OutlinedTextField(
                     value = playlistName,
                     onValueChange = { playlistName = it },
-                    placeholder = { Text("Playlist name") },
+                    placeholder = { Text(localizedText("Playlist name")) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -843,10 +845,10 @@ fun LibraryScreen(
                         }
                     },
                     enabled = playlistName.isNotBlank()
-                ) { Text("Create") }
+                ) { Text(localizedText("Create")) }
             },
             dismissButton = {
-                MdTextButton(onClick = { showCreatePlaylistDialog = false }) { Text("Cancel") }
+                MdTextButton(onClick = { showCreatePlaylistDialog = false }) { Text(localizedText("Cancel")) }
             }
         )
     }
@@ -956,14 +958,14 @@ private fun LibraryControlsSheet(
             verticalArrangement = Arrangement.spacedBy(18.dp)
         ) {
             Text(
-                text = "Library options",
+                text = localizedText("Library options"),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold
             )
 
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
-                    text = "Sort",
+                    text = localizedText("Sort"),
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold
                 )
@@ -982,7 +984,7 @@ private fun LibraryControlsSheet(
                         FilterChip(
                             selected = sortDescending,
                             onClick = onToggleSortDirection,
-                            label = { Text("Descending") }
+                            label = { Text(localizedText("Descending")) }
                         )
                     }
                 }
@@ -991,7 +993,7 @@ private fun LibraryControlsSheet(
             if (!isBrowseTab) {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
-                        text = "Display",
+                        text = localizedText("Display"),
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.SemiBold
                     )
@@ -1001,12 +1003,12 @@ private fun LibraryControlsSheet(
                         FilterChip(
                             selected = displayMode == LibraryDisplayMode.LIST,
                             onClick = { if (displayMode != LibraryDisplayMode.LIST) onToggleDisplayMode() },
-                            label = { Text("List") }
+                            label = { Text(localizedText("List")) }
                         )
                         FilterChip(
                             selected = displayMode == LibraryDisplayMode.GRID,
                             onClick = { if (displayMode != LibraryDisplayMode.GRID) onToggleDisplayMode() },
-                            label = { Text("Grid") }
+                            label = { Text(localizedText("Grid")) }
                         )
                     }
                     // Favorites filter is library-only (the Browse folder tree has no favorites).
@@ -1018,13 +1020,13 @@ private fun LibraryControlsSheet(
                             FilterChip(
                                 selected = favoritesOnly,
                                 onClick = onToggleFavorites,
-                                label = { Text("Favorites only") }
+                                label = { Text(localizedText("Favorites only")) }
                             )
                             albumArtistsOnly?.let { selected ->
                                 FilterChip(
                                     selected = selected,
                                     onClick = onToggleAlbumArtistsOnly,
-                                    label = { Text("Album artists only") }
+                                    label = { Text(localizedText("Album artists only")) }
                                 )
                             }
                         }
@@ -1035,7 +1037,7 @@ private fun LibraryControlsSheet(
             playlistTypeFilter?.let { selectedType ->
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
-                        text = "Playlist type",
+                        text = localizedText("Playlist type"),
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.SemiBold
                     )
@@ -1049,7 +1051,7 @@ private fun LibraryControlsSheet(
                         }
                     }
                     Text(
-                        "Smart playlists are rebuilt by the server each time they play.",
+                        localizedText("Smart playlists are rebuilt by the server each time they play."),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -1059,7 +1061,7 @@ private fun LibraryControlsSheet(
             albumTypes?.let { selectedTypes ->
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
-                        text = "Album types",
+                        text = localizedText("Album types"),
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.SemiBold
                     )
@@ -1076,7 +1078,7 @@ private fun LibraryControlsSheet(
                         }
                     }
                     Text(
-                        "With none chosen, every album shows.",
+                        localizedText("With none chosen, every album shows."),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -1086,7 +1088,7 @@ private fun LibraryControlsSheet(
             if (!isBrowseTab && musicProviders.size > 1) {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
-                        text = "Providers",
+                        text = localizedText("Providers"),
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.SemiBold
                     )
@@ -1167,7 +1169,7 @@ private fun ProviderFilterDropdown(
         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             if (hasFilter) {
                 DropdownMenuItem(
-                    text = { Text("Show all") },
+                    text = { Text(localizedText("Show all")) },
                     onClick = {
                         onClear()
                         expanded = false
@@ -1410,7 +1412,7 @@ private fun BrowseList(
     Column(modifier = Modifier.fillMaxSize()) {
         if (browsePath != null) {
             ListItem(
-                headlineContent = { Text("..") },
+                headlineContent = { Text(localizedText("..")) },
                 leadingContent = {
                     Icon(
                         Icons.AutoMirrored.Filled.ArrowBack,

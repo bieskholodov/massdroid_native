@@ -1,5 +1,7 @@
 package net.asksakis.massdroidv2.ui.screens.library
 
+import net.asksakis.massdroidv2.ui.shared.localizedText
+
 import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -195,7 +197,7 @@ private fun PodcastHeader(
     if (count > 0) {
         Spacer(modifier = Modifier.height(4.dp))
         Text(
-            text = "$count episodes",
+            text = localizedText("$count episodes"),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -274,7 +276,7 @@ private fun PodcastEpisodeItem(
                             )
                             Spacer(modifier = Modifier.width(4.dp))
                             Text(
-                                "Played",
+                                localizedText("Played"),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.primary
                             )
@@ -291,7 +293,7 @@ private fun PodcastEpisodeItem(
                                 .height(3.dp)
                         )
                         Text(
-                            "${formatPlaybackTime(remaining)} left",
+                            localizedText("${formatPlaybackTime(remaining)} left"),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.padding(top = 2.dp)

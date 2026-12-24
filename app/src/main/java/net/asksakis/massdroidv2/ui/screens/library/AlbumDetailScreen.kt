@@ -1,5 +1,7 @@
 package net.asksakis.massdroidv2.ui.screens.library
 
+import net.asksakis.massdroidv2.ui.shared.localizedText
+
 import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import net.asksakis.massdroidv2.ui.util.formatPlaybackTime
 import net.asksakis.massdroidv2.ui.components.TABLET_DETAIL_ART_FRACTION
@@ -513,7 +515,7 @@ private fun AlbumPlayActions(
                 Icon(Icons.Default.PlayArrow, contentDescription = null)
             }
             Spacer(modifier = Modifier.width(8.dp))
-            Text("Play All")
+            Text(localizedText("Play All"))
         }
         MdTextButton(
             onClick = onShowPlaySheet,
@@ -540,8 +542,8 @@ private fun AlbumPlaySheet(
         Column(modifier = Modifier.padding(bottom = 32.dp)) {
             ListItem(
                 colors = SheetDefaults.listItemColors(),
-                headlineContent = { Text("Play Next") },
-                supportingContent = { Text("Insert after current track") },
+                headlineContent = { Text(localizedText("Play Next")) },
+                supportingContent = { Text(localizedText("Insert after current track")) },
                 leadingContent = { Icon(Icons.Default.SkipNext, contentDescription = null) },
                 modifier = Modifier.clickable {
                     onDismiss()
@@ -550,8 +552,8 @@ private fun AlbumPlaySheet(
             )
             ListItem(
                 colors = SheetDefaults.listItemColors(),
-                headlineContent = { Text("Add to Queue") },
-                supportingContent = { Text("Add to end of queue") },
+                headlineContent = { Text(localizedText("Add to Queue")) },
+                supportingContent = { Text(localizedText("Add to end of queue")) },
                 leadingContent = { Icon(Icons.Default.QueueMusic, contentDescription = null) },
                 modifier = Modifier.clickable {
                     onDismiss()
@@ -560,8 +562,8 @@ private fun AlbumPlaySheet(
             )
             ListItem(
                 colors = SheetDefaults.listItemColors(),
-                headlineContent = { Text("Replace Queue") },
-                supportingContent = { Text("Replace queue without playing") },
+                headlineContent = { Text(localizedText("Replace Queue")) },
+                supportingContent = { Text(localizedText("Replace queue without playing")) },
                 leadingContent = { Icon(Icons.Default.PlaylistPlay, contentDescription = null) },
                 modifier = Modifier.clickable {
                     onDismiss()
@@ -570,8 +572,8 @@ private fun AlbumPlaySheet(
             )
             ListItem(
                 colors = SheetDefaults.listItemColors(),
-                headlineContent = { Text("Start Radio") },
-                supportingContent = { Text("Play similar tracks") },
+                headlineContent = { Text(localizedText("Start Radio")) },
+                supportingContent = { Text(localizedText("Play similar tracks")) },
                 leadingContent = { Icon(Icons.Default.Radio, contentDescription = null) },
                 modifier = Modifier.clickable {
                     onDismiss()
