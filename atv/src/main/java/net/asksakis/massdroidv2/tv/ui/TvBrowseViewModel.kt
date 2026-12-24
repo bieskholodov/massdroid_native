@@ -32,12 +32,12 @@ import net.asksakis.massdroidv2.domain.repository.SettingsRepository
 import javax.inject.Inject
 
 enum class BrowseCategory(val label: String, val libraryTab: LibraryTabKey) {
-    ARTISTS("Artists", LibraryTabKey.ARTISTS),
-    ALBUMS("Albums", LibraryTabKey.ALBUMS),
-    TRACKS("Tracks", LibraryTabKey.TRACKS),
-    PLAYLISTS("Playlists", LibraryTabKey.PLAYLISTS),
-    RADIOS("Radios", LibraryTabKey.RADIOS),
-    AUDIOBOOKS("Audiobooks", LibraryTabKey.AUDIOBOOKS),
+    ARTISTS("Исполнители", LibraryTabKey.ARTISTS),
+    ALBUMS("Альбомы", LibraryTabKey.ALBUMS),
+    TRACKS("Треки", LibraryTabKey.TRACKS),
+    PLAYLISTS("Плейлисты", LibraryTabKey.PLAYLISTS),
+    RADIOS("Радио", LibraryTabKey.RADIOS),
+    AUDIOBOOKS("Аудиокниги", LibraryTabKey.AUDIOBOOKS),
 }
 
 /** A library item rendered in the Browse grid, plus how a click should act. */
