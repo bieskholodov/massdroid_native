@@ -342,7 +342,7 @@ fun HomeScreen(
                             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                 when (section) {
                                     is DiscoverSection.ArtistSection -> {
-                                        SectionHeader(section.title)
+                                        SectionHeader(localizedText(section.title))
                                         ArtistRow(
                                             artists = section.artists,
                                             onArtistClick = onArtistClick,
