@@ -242,7 +242,7 @@ fun TvNowPlayingScreen(
                     )
                     Spacer(Modifier.height(12.dp))
                     Text(
-                        media?.title?.takeIf { it.isNotBlank() } ?: "Nothing playing",
+                        media?.title?.takeIf { it.isNotBlank() } ?: localizedText("Nothing playing"),
                         style = MaterialTheme.typography.headlineMedium,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis
