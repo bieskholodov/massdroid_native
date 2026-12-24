@@ -234,10 +234,10 @@ private fun MixShelf(
     onGenreRadio: (String) -> Unit,
     focusModifierFor: (String) -> Modifier
 ) {
-    Shelf("Mixes") {
+    Shelf(localizedText("Mixes")) {
         item(key = SMART_MIX_KEY) {
             MixTile(
-                title = "Smart Mix",
+                title = localizedText("Smart Mix"),
                 subtitle = if (building == MixLauncher.Mix.SmartMix) "Building\u2026" else null,
                 colors = SMART_MIX_COLORS,
                 glow = SMART_MIX_GLOW,
