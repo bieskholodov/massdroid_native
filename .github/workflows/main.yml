@@ -1,0 +1,48 @@
+
+name: Build Android APKs
+
+on:
+  push:
+    branches:
+      - main
+      - dev
+      - feature/russian-localization
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build phone and Android TV APKs
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build APKs
+        run: |
+          chmod +x gradlew
+          ./gradlew app:assembleGithubDebug atv:assembleGithubDebug -PmassdroidBuildRoot="${GITHUB_WORKSPACE}/build-output" --stacktrace
+
+      - name: Upload APK files
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: massdroid-android-apks
+          path: |
+            **/build-output/**/*.apk
+            **/build/outputs/apk/**/*.apk
+          if-no-files-found: warn
+          retention-days: 14
