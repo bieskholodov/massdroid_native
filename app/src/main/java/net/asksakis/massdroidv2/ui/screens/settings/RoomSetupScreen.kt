@@ -1,5 +1,7 @@
 package net.asksakis.massdroidv2.ui.screens.settings
 
+import net.asksakis.massdroidv2.ui.shared.localizedText
+
 import net.asksakis.massdroidv2.ui.components.MdIconButton
 import net.asksakis.massdroidv2.ui.components.MdTextButton
 import net.asksakis.massdroidv2.ui.components.LabeledSlider
@@ -176,8 +178,8 @@ fun RoomSetupScreen(
             OutlinedTextField(
                 value = roomName,
                 onValueChange = { roomName = it },
-                label = { Text("Room name") },
-                placeholder = { Text("Living room") },
+                label = { Text(localizedText("Room name")) },
+                placeholder = { Text(localizedText("Living room")) },
                 singleLine = true,
                 modifier = Modifier
                     .fillMaxWidth()
@@ -251,10 +253,10 @@ fun RoomSetupScreen(
             if (isCalibrating) {
                 AlertDialog(
                     onDismissRequest = {},
-                    title = { Text("Calibrating") },
+                    title = { Text(localizedText("Calibrating")) },
                     text = {
                         Text(
-                            "Scanning $autoProgress of ${ProximityScanner.AUTO_FINGERPRINT_CYCLES}. " +
+                            localizedText("Scanning $autoProgress of ${ProximityScanner.AUTO_FINGERPRINT_CYCLES}. ") +
                                 "Walk to 2 or 3 spots in the room with the phone in hand, away from doorways."
                         )
                     },
@@ -265,10 +267,10 @@ fun RoomSetupScreen(
             if (bleInspectionInProgress) {
                 AlertDialog(
                     onDismissRequest = {},
-                    title = { Text("Inspecting BLE") },
+                    title = { Text(localizedText("Inspecting BLE")) },
                     text = {
                         Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                            Text("Scanning nearby BLE devices the same way Follow Me does.")
+                            Text(localizedText("Scanning nearby BLE devices the same way Follow Me does."))
                             // The scan reports no progress, so an indeterminate bar shows it is running.
                             LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
                         }
@@ -280,11 +282,11 @@ fun RoomSetupScreen(
             bleInspectionError?.let { error ->
                 AlertDialog(
                     onDismissRequest = { viewModel.dismissBleInspectionError() },
-                    title = { Text("Couldn't inspect BLE") },
+                    title = { Text(localizedText("Couldn't inspect BLE")) },
                     text = { Text(error) },
                     // Informational, so a single Close like every other dialog that only reports.
                     confirmButton = {
-                        MdTextButton(onClick = { viewModel.dismissBleInspectionError() }) { Text("Close") }
+                        MdTextButton(onClick = { viewModel.dismissBleInspectionError() }) { Text(localizedText("Close")) }
                     }
                 )
             }
@@ -317,10 +319,10 @@ fun RoomSetupScreen(
     calibrationError?.let { error ->
         AlertDialog(
             onDismissRequest = { viewModel.dismissCalibrationError() },
-            title = { Text("Couldn't calibrate") },
+            title = { Text(localizedText("Couldn't calibrate")) },
             text = { Text(error) },
             confirmButton = {
-                MdTextButton(onClick = { viewModel.dismissCalibrationError() }) { Text("Close") }
+                MdTextButton(onClick = { viewModel.dismissCalibrationError() }) { Text(localizedText("Close")) }
             }
         )
     }
@@ -329,10 +331,10 @@ fun RoomSetupScreen(
     calibrationSummary?.let { summary ->
         AlertDialog(
             onDismissRequest = { viewModel.dismissCalibrationSummary() },
-            title = { Text("Calibration result") },
+            title = { Text(localizedText("Calibration result")) },
             text = { Text(summary) },
             confirmButton = {
-                MdTextButton(onClick = { viewModel.dismissCalibrationSummary() }) { Text("Close") }
+                MdTextButton(onClick = { viewModel.dismissCalibrationSummary() }) { Text(localizedText("Close")) }
             }
         )
     }
@@ -352,19 +354,19 @@ private fun BleInspectionDialog(
     val ignoredCount = report.privateAddressDevices.size + report.mobileDevices.size
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("BLE inspection") },
+        title = { Text(localizedText("BLE inspection")) },
         text = {
             Column(
                 modifier = Modifier.verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 Text(
-                    "${report.roomName}: ${report.totalDevices} devices in this scan, " +
+                    localizedText("${report.roomName}: ${report.totalDevices} devices in this scan, ") +
                         "$usedCount usable as room anchors and $ignoredCount ignored."
                 )
                 report.connectedBssid?.let { bssid ->
                     Text(
-                        "Connected to Wi-Fi access point $bssid.",
+                        localizedText("Connected to Wi-Fi access point $bssid."),
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
@@ -399,7 +401,7 @@ private fun BleInspectionDialog(
             }
         },
         confirmButton = {
-            MdTextButton(onClick = onDismiss) { Text("Close") }
+            MdTextButton(onClick = onDismiss) { Text(localizedText("Close")) }
         }
     )
 }
@@ -452,7 +454,7 @@ private fun BleInspectionRow(item: BleInspectionItem) {
             Text(item.name ?: item.address, modifier = Modifier.weight(1f))
             Spacer(modifier = Modifier.width(12.dp))
             Text(
-                "RSSI ${item.rssi}",
+                localizedText("RSSI ${item.rssi}"),
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
@@ -781,7 +783,7 @@ private fun CalibrationInfo(
     // The Weak badge carries the state, so the advice under it is plain text.
     if (room.calibrationQuality == CalibrationQuality.WEAK) {
         Text(
-            "Recalibrate closer to stable devices and away from doorways.",
+            localizedText("Recalibrate closer to stable devices and away from doorways."),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(start = SETTINGS_TEXT_INSET, end = SETTINGS_ROW_INSET, bottom = 8.dp)
@@ -821,7 +823,7 @@ private fun LiveDetectionRow(
             {
                 // Not coloured: a low match is not a fault, and colour is kept for danger.
                 Text(
-                    "$confPercent%",
+                    localizedText("$confPercent%"),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -842,7 +844,7 @@ private fun TopAnchorsSection(room: RoomConfig) {
             icon = Icons.Default.Bluetooth,
             trailing = {
                 Text(
-                    "Weight ${formatWeight(p.weight)}",
+                    localizedText("Weight ${formatWeight(p.weight)}"),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
