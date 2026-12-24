@@ -185,7 +185,7 @@ fun TvRoot(
                 ) {
                     TvNowPlayingScreen(onOpenQueue = { nav.navigate("queue") })
                 }
-                composable("queue") { TvQueueScreen() }
+                composable("queue") { TvQueueScreen(onBack = { nav.popBackStack() }) }
                 composable(
                     route = "artist/{itemId}/{provider}",
                     arguments = listOf(
