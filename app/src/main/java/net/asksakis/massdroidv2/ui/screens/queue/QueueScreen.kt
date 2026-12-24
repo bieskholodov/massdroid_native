@@ -1,5 +1,7 @@
 package net.asksakis.massdroidv2.ui.screens.queue
 
+import net.asksakis.massdroidv2.ui.shared.localizedText
+
 import net.asksakis.massdroidv2.ui.components.MdIconButton
 
 import androidx.compose.foundation.background
@@ -453,7 +455,7 @@ fun QueueSheet(
 
                 ListItem(
                     colors = SheetDefaults.listItemColors(),
-                    headlineContent = { Text("Play Now") },
+                    headlineContent = { Text(localizedText("Play Now")) },
                     leadingContent = { Icon(Icons.Default.PlayArrow, contentDescription = null) },
                     modifier = Modifier.clickable {
                         viewModel.playIndex(item.index)
@@ -467,7 +469,7 @@ fun QueueSheet(
                 if (item.index > playingIndex + 1) {
                     ListItem(
                         colors = SheetDefaults.listItemColors(),
-                        headlineContent = { Text("Play Next") },
+                        headlineContent = { Text(localizedText("Play Next")) },
                         leadingContent = { Icon(Icons.Default.SkipNext, contentDescription = null) },
                         modifier = Modifier.clickable {
                             viewModel.playNext(item.queueItemId)
@@ -479,7 +481,7 @@ fun QueueSheet(
                 if (item.index > 0) {
                     ListItem(
                         colors = SheetDefaults.listItemColors(),
-                        headlineContent = { Text("Move Up") },
+                        headlineContent = { Text(localizedText("Move Up")) },
                         leadingContent = { Icon(Icons.Default.ArrowUpward, contentDescription = null) },
                         modifier = Modifier.clickable {
                             viewModel.moveItemUp(item.queueItemId)
@@ -491,7 +493,7 @@ fun QueueSheet(
                 if (item.index < items.size - 1) {
                     ListItem(
                         colors = SheetDefaults.listItemColors(),
-                        headlineContent = { Text("Move Down") },
+                        headlineContent = { Text(localizedText("Move Down")) },
                         leadingContent = { Icon(Icons.Default.ArrowDownward, contentDescription = null) },
                         modifier = Modifier.clickable {
                             viewModel.moveItemDown(item.queueItemId)
@@ -502,7 +504,7 @@ fun QueueSheet(
 
                 ListItem(
                     colors = SheetDefaults.listItemColors(),
-                    headlineContent = { Text("Remove") },
+                    headlineContent = { Text(localizedText("Remove")) },
                     leadingContent = {
                         Icon(
                             Icons.Default.Delete,
@@ -719,7 +721,7 @@ private fun ChapterList(
                             )
                         } else {
                             Text(
-                                text = "${index + 1}",
+                                text = localizedText("${index + 1}"),
                                 style = MaterialTheme.typography.titleMedium,
                                 color = if (isCurrent) {
                                     MaterialTheme.colorScheme.primary
