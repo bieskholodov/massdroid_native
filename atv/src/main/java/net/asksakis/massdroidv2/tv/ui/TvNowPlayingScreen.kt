@@ -1,5 +1,7 @@
 package net.asksakis.massdroidv2.tv.ui
 
+import net.asksakis.massdroidv2.ui.shared.localizedText
+
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -309,7 +311,7 @@ fun TvNowPlayingScreen(
                             )
                             TransportIcon(Icons.Filled.Remove, "Volume down") { viewModel.volumeDown() }
                             Text(
-                                "${player?.let(::shownVolume) ?: 0}%",
+                                localizedText("${player?.let(::shownVolume) ?: 0}%"),
                                 style = MaterialTheme.typography.bodyLarge,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -387,7 +389,7 @@ private fun OutputDelayDialog(
                 sliderFocus = sliderFocus,
                 modifier = Modifier.padding(24.dp).width(OPTIONS_DIALOG_WIDTH)
             ) {
-                Button(onClick = onDismiss, modifier = Modifier.pointerClick(onClick = onDismiss)) { Text("Done") }
+                Button(onClick = onDismiss, modifier = Modifier.pointerClick(onClick = onDismiss)) { Text(localizedText("Done")) }
             }
         }
     }
@@ -510,9 +512,9 @@ private fun LyricsPanel(lyrics: TvLyrics, elapsed: () -> Double, modifier: Modif
     val messageColor = MaterialTheme.colorScheme.onSurfaceVariant
     Box(modifier = modifier, contentAlignment = Alignment.Center) {
         when (lyrics) {
-            TvLyrics.Loading -> Text("Loading lyrics\u2026", style = messageStyle, color = messageColor)
-            TvLyrics.None -> Text("No lyrics available", style = messageStyle, color = messageColor)
-            TvLyrics.Failed -> Text("Couldn't load the lyrics", style = messageStyle, color = messageColor)
+            TvLyrics.Loading -> Text(localizedText("Loading lyrics\u2026"), style = messageStyle, color = messageColor)
+            TvLyrics.None -> Text(localizedText("No lyrics available"), style = messageStyle, color = messageColor)
+            TvLyrics.Failed -> Text(localizedText("Couldn't load the lyrics"), style = messageStyle, color = messageColor)
             is TvLyrics.Ready -> when (val content = lyrics.content) {
                 is LyricsProvider.LyricsContent.Synced -> {
                     val lines = remember(content) { content.parsedLines.map { SyncedLyricLine(it.timeMs, it.text) } }
@@ -536,7 +538,7 @@ private fun LyricsPanel(lyrics: TvLyrics, elapsed: () -> Double, modifier: Modif
                     visibleLines = PLAIN_LYRICS_LINES
                 )
                 LyricsProvider.LyricsContent.None ->
-                    Text("No lyrics available", style = messageStyle, color = messageColor)
+                    Text(localizedText("No lyrics available"), style = messageStyle, color = messageColor)
             }
         }
     }
@@ -575,7 +577,7 @@ private fun TvNoticeBar(
                     .onFocusChanged { onUndoFocusChanged(it.isFocused) }
                     .pointerClick(onClick = onUndo)
             ) {
-                Text("Undo")
+                Text(localizedText("Undo"))
             }
         } else {
             Spacer(Modifier.width(12.dp))
