@@ -1,5 +1,7 @@
 package net.asksakis.massdroidv2.ui.screens.settings
 
+import net.asksakis.massdroidv2.ui.shared.localizedText
+
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -100,7 +102,7 @@ private fun VersionsItem(serverVersion: String?) {
  */
 private fun copyToClipboard(context: Context, text: String) {
     val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-    clipboard.setPrimaryClip(ClipData.newPlainText("MassDroid versions", text))
+    clipboard.setPrimaryClip(ClipData.newPlainText(localizedText("MassDroid versions"), text))
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
         Toast.makeText(context, "Copied", Toast.LENGTH_SHORT).show()
     }
