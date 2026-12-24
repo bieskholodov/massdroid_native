@@ -1,5 +1,7 @@
 package net.asksakis.massdroidv2.ui.components
 
+import net.asksakis.massdroidv2.ui.shared.localizedText
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -59,7 +61,7 @@ fun WhatsNewSheet(release: WhatsNewRelease, onDismiss: () -> Unit) {
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = SheetDefaults.HeaderHorizontalPadding)
-            ) { Text("Got it") }
+            ) { Text(localizedText("Got it")) }
         }
     }
 }
@@ -118,7 +120,7 @@ private fun WhatsNewEntryRow(entry: WhatsNewEntry) {
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
-                text = "•",
+                text = localizedText("•"),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
