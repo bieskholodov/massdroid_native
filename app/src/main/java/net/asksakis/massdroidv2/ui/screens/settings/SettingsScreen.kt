@@ -183,17 +183,33 @@ fun SettingsScreen(
         topBar = {
             TopAppBar(
                 title = {
+                    val isRussian = androidx.compose.ui.platform.LocalConfiguration.current
+                        .locales[0]?.language == "ru"
                     Text(
-                        when (selectedCategory) {
-                            SettingsCategory.CONNECTION -> "Connection"
-                            SettingsCategory.PHONE_AS_SPEAKER -> "Phone as speaker"
-                            SettingsCategory.HOME_SCREEN -> "Home screen"
-                            SettingsCategory.RECOMMENDATIONS -> "Recommendations"
-                            SettingsCategory.PROXIMITY -> "Follow Me"
-                            SettingsCategory.NFC_TAGS -> "NFC tags"
-                            SettingsCategory.DIAGNOSTICS -> "Diagnostics"
-                            SettingsCategory.ABOUT -> "About"
-                            null -> "Settings"
+                        if (isRussian) {
+                            when (selectedCategory) {
+                                SettingsCategory.CONNECTION -> "Подключение"
+                                SettingsCategory.PHONE_AS_SPEAKER -> "Телефон как колонка"
+                                SettingsCategory.HOME_SCREEN -> "Главный экран"
+                                SettingsCategory.RECOMMENDATIONS -> "Рекомендации"
+                                SettingsCategory.PROXIMITY -> "Follow Me"
+                                SettingsCategory.NFC_TAGS -> "NFC-метки"
+                                SettingsCategory.DIAGNOSTICS -> "Диагностика"
+                                SettingsCategory.ABOUT -> "О приложении"
+                                null -> "Настройки"
+                            }
+                        } else {
+                            when (selectedCategory) {
+                                SettingsCategory.CONNECTION -> "Connection"
+                                SettingsCategory.PHONE_AS_SPEAKER -> "Phone as speaker"
+                                SettingsCategory.HOME_SCREEN -> "Home screen"
+                                SettingsCategory.RECOMMENDATIONS -> "Recommendations"
+                                SettingsCategory.PROXIMITY -> "Follow Me"
+                                SettingsCategory.NFC_TAGS -> "NFC tags"
+                                SettingsCategory.DIAGNOSTICS -> "Diagnostics"
+                                SettingsCategory.ABOUT -> "About"
+                                null -> "Settings"
+                            }
                         }
                     )
                 },
