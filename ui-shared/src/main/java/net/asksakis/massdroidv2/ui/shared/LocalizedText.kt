@@ -66,7 +66,7 @@ private val russian = mapOf(
     "earlier" to "раньше",
     "later" to "позже",
     "Sync convergence" to "Сведение синхронизации",
-    "Calibration" to "Калибровка"
+    "Calibration" to "Калибровка",
     "Not connected to Music Assistant" to "Нет подключения к Music Assistant",
     "Creating Smart Mix" to "Создание умного микса",
     "Search" to "Поиск",
