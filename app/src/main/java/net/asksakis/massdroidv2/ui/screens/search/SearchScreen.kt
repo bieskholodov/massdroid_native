@@ -1,5 +1,7 @@
 package net.asksakis.massdroidv2.ui.screens.search
 
+import net.asksakis.massdroidv2.ui.shared.localizedText
+
 import net.asksakis.massdroidv2.ui.components.MdSearchField
 import net.asksakis.massdroidv2.ui.components.MdIconButton
 import net.asksakis.massdroidv2.ui.components.MdTextButton
@@ -217,7 +219,7 @@ fun SearchScreen(
                             FilterChip(
                                 selected = allSelected,
                                 onClick = selectAll,
-                                label = { Text("All $totalCount") },
+                                label = { Text(localizedText("All $totalCount")) },
                                 colors = if (allSelected) FilterChipDefaults.filterChipColors(
                                     selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
                                     selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer
@@ -228,7 +230,7 @@ fun SearchScreen(
                             FilterChip(
                                 selected = librarySelected,
                                 onClick = toggleLibrary,
-                                label = { Text("Library $libraryCount") }
+                                label = { Text(localizedText("Library $libraryCount")) }
                             )
                         }
                         items(sortedProviders) { (provider, count) ->
@@ -240,7 +242,7 @@ fun SearchScreen(
                                         val s = selectedProviders - provider; if (s.isEmpty()) emptySet() else s
                                     } else selectedProviders + provider
                                 },
-                                label = { Text("${formatProviderName(provider)} $count") }
+                                label = { Text(localizedText("${formatProviderName(provider)} $count")) }
                             )
                         }
                     }
@@ -318,10 +320,10 @@ fun SearchScreen(
                         onClick = selectAll,
                         label = {
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text("All")
+                                Text(localizedText("All"))
                                 Spacer(Modifier.width(4.dp))
                                 Text(
-                                    "$totalCount",
+                                    localizedText("$totalCount"),
                                     color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
                                 )
                             }
@@ -343,10 +345,10 @@ fun SearchScreen(
                         onClick = toggleLibrary,
                         label = {
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text("Library")
+                                Text(localizedText("Library"))
                                 Spacer(Modifier.width(4.dp))
                                 Text(
-                                    "$libraryCount",
+                                    localizedText("$libraryCount"),
                                     color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
                                 )
                             }
@@ -371,7 +373,7 @@ fun SearchScreen(
                                 Text(formatProviderName(provider))
                                 Spacer(Modifier.width(4.dp))
                                 Text(
-                                    "$count",
+                                    localizedText("$count"),
                                     color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
                                 )
                             }
@@ -426,7 +428,7 @@ fun SearchScreen(
                         )
                         if (librarySelected) {
                             MdTextButton(onClick = { viewModel.setSearchScope(SearchScope.ALL) }) {
-                                Text("Search everywhere")
+                                Text(localizedText("Search everywhere"))
                             }
                         }
                     }
@@ -538,12 +540,12 @@ private fun RecentSearches(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    "Recent searches",
+                    localizedText("Recent searches"),
                     style = MaterialTheme.typography.titleSmall,
                     color = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.weight(1f)
                 )
-                MdTextButton(onClick = onClearAll) { Text("Clear all") }
+                MdTextButton(onClick = onClearAll) { Text(localizedText("Clear all")) }
             }
         }
         items(queries, key = { it }) { recent ->
@@ -894,7 +896,7 @@ private fun TypeFilterChips(
             FilterChip(
                 selected = selected == null,
                 onClick = { onSelect(null) },
-                label = { Text("All") },
+                label = { Text(localizedText("All")) },
                 colors = if (selected == null) FilterChipDefaults.filterChipColors(
                     selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
                     selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer
@@ -921,7 +923,7 @@ private fun TypeFilterChips(
                         // chips beside it stay put.
                         Box(contentAlignment = Alignment.Center) {
                             Text(
-                                "${type.count(result)}",
+                                localizedText("${type.count(result)}"),
                                 color = MaterialTheme.colorScheme.onSurfaceVariant.copy(
                                     alpha = if (loading) 0f else 0.7f
                                 )
