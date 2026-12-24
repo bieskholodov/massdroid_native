@@ -1,5 +1,7 @@
 package net.asksakis.massdroidv2.ui.permissions
 
+import net.asksakis.massdroidv2.ui.shared.localizedText
+
 import net.asksakis.massdroidv2.ui.components.MdButton
 import net.asksakis.massdroidv2.ui.components.MdTextButton
 
