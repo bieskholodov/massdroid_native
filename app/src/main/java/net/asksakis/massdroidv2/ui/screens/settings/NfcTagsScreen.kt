@@ -1,5 +1,7 @@
 package net.asksakis.massdroidv2.ui.screens.settings
 
+import net.asksakis.massdroidv2.ui.shared.localizedText
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -107,7 +109,7 @@ private fun EmptyTagList(modifier: Modifier) {
             tint = MaterialTheme.colorScheme.primary
         )
         Text(
-            text = "No tags written yet. Press and hold an album or a playlist in your " +
+            text = localizedText("No tags written yet. Press and hold an album or a playlist in your ") +
                 "library and choose Write NFC tag.",
             style = MaterialTheme.typography.bodyLarge,
             textAlign = TextAlign.Center,
