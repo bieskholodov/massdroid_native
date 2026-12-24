@@ -49,6 +49,7 @@ import androidx.tv.material3.Text
 import coil.compose.AsyncImage
 import net.asksakis.massdroidv2.domain.model.AlbumType
 import net.asksakis.massdroidv2.domain.model.SortOption
+import net.asksakis.massdroidv2.ui.shared.localizedText
 
 /**
  * The shared frame, grid and card of the TV grid screens (Browse, an artist's albums, Folders),
@@ -202,7 +203,7 @@ fun TvSortDialog(
     Dialog(onDismissRequest = onDismiss) {
         Surface(shape = RoundedCornerShape(16.dp)) {
             Column(modifier = Modifier.padding(20.dp).width(260.dp)) {
-                Text("Sort by", style = MaterialTheme.typography.titleMedium)
+                Text(localizedText("Sort by"), style = MaterialTheme.typography.titleMedium)
                 Spacer(Modifier.height(12.dp))
                 sortOptions.forEach { option ->
                     val selected = option == current
@@ -221,7 +222,7 @@ fun TvSortDialog(
                                     else Modifier.fillMaxWidth()).pointerClick { onSelect(option) }
                     ) {
                         Text(
-                            option.label,
+                            localizedText(option.label),
                             style = MaterialTheme.typography.bodyLarge,
                             modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp)
                         )
@@ -231,18 +232,18 @@ fun TvSortDialog(
                 // Random has no reverse on the server, so a direction would mean nothing.
                 if (current.reversible) {
                     Spacer(Modifier.height(8.dp))
-                    Text("Direction", style = MaterialTheme.typography.labelLarge)
+                    Text(localizedText("Direction"), style = MaterialTheme.typography.labelLarge)
                     Spacer(Modifier.height(6.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        DirectionChip("Ascending", selected = !descending) { onSetDescending(false) }
-                        DirectionChip("Descending", selected = descending) { onSetDescending(true) }
+                        DirectionChip(localizedText("Ascending"), selected = !descending) { onSetDescending(false) }
+                        DirectionChip(localizedText("Descending"), selected = descending) { onSetDescending(true) }
                     }
                 }
                 albumArtistsOnly?.let { selected ->
                     Spacer(Modifier.height(12.dp))
-                    Text("Filter", style = MaterialTheme.typography.labelLarge)
+                    Text(localizedText("Filter"), style = MaterialTheme.typography.labelLarge)
                     Spacer(Modifier.height(6.dp))
-                    DirectionChip("Album artists only", selected = selected, onClick = onToggleAlbumArtistsOnly)
+                    DirectionChip(localizedText("Album artists only"), selected = selected, onClick = onToggleAlbumArtistsOnly)
                 }
                 albumTypes?.let { selectedTypes ->
                     Spacer(Modifier.height(12.dp))
@@ -253,7 +254,7 @@ fun TvSortDialog(
                         verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         AlbumType.entries.forEach { type ->
-                            DirectionChip(type.label, selected = type in selectedTypes) { onToggleAlbumType(type) }
+                            DirectionChip(localizedText(type.label), selected = type in selectedTypes) { onToggleAlbumType(type) }
                         }
                     }
                 }
