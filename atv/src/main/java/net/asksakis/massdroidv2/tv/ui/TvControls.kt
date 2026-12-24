@@ -1,5 +1,7 @@
 package net.asksakis.massdroidv2.tv.ui
 
+import net.asksakis.massdroidv2.ui.shared.localizedText
+
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.focusable
@@ -176,10 +178,10 @@ fun OutputDelayContent(
     actions: @Composable RowScope.() -> Unit = {}
 ) {
     Column(modifier = modifier) {
-        Text("Output delay", style = MaterialTheme.typography.titleMedium)
+        Text(localizedText("Output delay"), style = MaterialTheme.typography.titleMedium)
         Spacer(Modifier.height(4.dp))
         Text(
-            "How late your TV or AV receiver plays the sound. This device plays that much earlier, " +
+            localizedText("How late your TV or AV receiver plays the sound. This device plays that much earlier, ") +
                 "so it lines up with the other speakers in a group.",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -187,7 +189,7 @@ fun OutputDelayContent(
         Spacer(Modifier.height(16.dp))
         if (outputDelay == null) {
             Text(
-                "Several Bluetooth devices are connected. Play something to set the delay of the one in use.",
+                localizedText("Several Bluetooth devices are connected. Play something to set the delay of the one in use."),
                 style = MaterialTheme.typography.bodyMedium
             )
         } else {
@@ -199,7 +201,7 @@ fun OutputDelayContent(
             Spacer(Modifier.height(8.dp))
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(20.dp)) {
                 Text(
-                    "${outputDelay.delayMs} ms",
+                    localizedText("${outputDelay.delayMs} ms"),
                     style = MaterialTheme.typography.headlineSmall,
                     modifier = Modifier.width(120.dp)
                 )
@@ -218,7 +220,7 @@ fun OutputDelayContent(
         Spacer(Modifier.height(16.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             if (outputDelay != null) {
-                Button(onClick = { onChange(0) }, modifier = Modifier.pointerClick { onChange(0) }) { Text("Reset") }
+                Button(onClick = { onChange(0) }, modifier = Modifier.pointerClick { onChange(0) }) { Text(localizedText("Reset")) }
             }
             actions()
         }
