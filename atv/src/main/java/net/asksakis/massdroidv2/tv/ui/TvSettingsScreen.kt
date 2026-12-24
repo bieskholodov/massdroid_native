@@ -248,7 +248,7 @@ private fun UpdatesSection(version: String, canCheck: Boolean, status: UpdateChe
     )
     // As text: a TV usually has no browser to open it in.
     Text(
-        localizedText("Privacy policy: ${AppLinks.PRIVACY_POLICY_URL.removePrefix(")https://")}",
+        "Privacy policy: ${AppLinks.PRIVACY_POLICY_URL.removePrefix("https://")}",
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant
     )
