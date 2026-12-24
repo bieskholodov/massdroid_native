@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MassDroid</string>
+    <string name="shortcut_smart_mix">Умный микс</string>
+    <string name="shortcut_smart_mix_long">Создать умный микс</string>
+    <string name="shortcut_play_now">Воспроизвести</string>
+    <string name="shortcut_play_now_long">Воспроизвести через динамик телефона</string>
+    <string name="widget_now_playing_label">Сейчас играет</string>
+    <string name="widget_now_playing_description">Обложка, информация о композиции и управление воспроизведением выбранного проигрывателя Music Assistant.</string>
+</resources>
