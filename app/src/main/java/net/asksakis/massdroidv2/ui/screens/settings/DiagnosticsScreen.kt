@@ -1,7 +1,5 @@
 package net.asksakis.massdroidv2.ui.screens.settings
 
-import net.asksakis.massdroidv2.ui.shared.localizedText
-
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
