@@ -1130,7 +1130,7 @@ internal fun SyncErrorGraph(samples: List<SendspinManager.SyncSample>) {
             latest?.let {
                 val errColor = if (kotlin.math.abs(it.errorMs) < SYNC_WARN_MS) labelColor else badColor
                 Text(
-                    text = localizedText("${")%.1f".format(it.errorMs)} ms",
+                    text = "%.1f ms".format(it.errorMs),
                     style = labelStyle,
                     color = errColor,
                     modifier = Modifier.align(Alignment.CenterEnd)
