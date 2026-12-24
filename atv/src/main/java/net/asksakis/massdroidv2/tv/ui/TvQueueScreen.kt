@@ -2,6 +2,7 @@ package net.asksakis.massdroidv2.tv.ui
 
 import net.asksakis.massdroidv2.ui.shared.localizedText
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
@@ -33,10 +34,12 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil.compose.AsyncImage
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.GraphicEq
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.tv.material3.Icon
 import androidx.tv.material3.LocalContentColor
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Surface
+import androidx.tv.material3.Button
 import androidx.tv.material3.Text
 import net.asksakis.massdroidv2.domain.model.displayName
 
@@ -45,7 +48,13 @@ private val EDGE = 56.dp
 
 /** 10-foot view of the active queue. Current track highlighted; click plays that index. */
 @Composable
-fun TvQueueScreen(viewModel: TvQueueViewModel = hiltViewModel()) {
+fun TvQueueScreen(
+    onBack: () -> Unit = {},
+    viewModel: TvQueueViewModel = hiltViewModel()
+) {
+    // Queue must never trap the user: BACK returns to the player, and the visible button
+    // provides the same route for remotes without a conventional BACK key.
+    BackHandler { onBack() }
     val items by viewModel.items.collectAsStateWithLifecycle()
     val currentId by viewModel.currentItemId.collectAsStateWithLifecycle()
     val isAudiobook by viewModel.isAudiobook.collectAsStateWithLifecycle()
@@ -73,11 +82,20 @@ fun TvQueueScreen(viewModel: TvQueueViewModel = hiltViewModel()) {
 
     Surface(modifier = Modifier.fillMaxSize()) {
         Column(modifier = Modifier.fillMaxSize().padding(top = 40.dp, bottom = 40.dp)) {
-            Text(
-                if (isAudiobook && chapters.isNotEmpty()) "Chapters" else "Queue",
-                style = MaterialTheme.typography.headlineMedium,
-                modifier = Modifier.padding(horizontal = EDGE)
-            )
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = EDGE),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(20.dp)
+            ) {
+                Button(onClick = onBack, modifier = Modifier.pointerClick(onClick = onBack)) {
+                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = localizedText("Back"))
+                    Text(localizedText("Back"))
+                }
+                Text(
+                    if (isAudiobook && chapters.isNotEmpty()) localizedText("Chapters") else localizedText("Queue"),
+                    style = MaterialTheme.typography.headlineMedium
+                )
+            }
             Spacer(Modifier.height(20.dp))
             when {
                 showChapters -> {
