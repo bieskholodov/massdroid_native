@@ -1,6 +1,5 @@
 package net.asksakis.massdroidv2.tv.ui
 
-import net.asksakis.massdroidv2.ui.shared.localizedText
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.MusicNote
