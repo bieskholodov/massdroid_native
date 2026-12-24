@@ -195,5 +195,6 @@ private val russian = mapOf(
     "Filter" to "Фильтр",
     "Recently added" to "Недавно добавленные",
     "Last played" to "Последнее воспроизведение",
-    "Most played" to "Чаще всего прослушиваемые"
+    "Most played" to "Чаще всего прослушиваемые",
+    "Album types" to "Типы альбомов"
 )
