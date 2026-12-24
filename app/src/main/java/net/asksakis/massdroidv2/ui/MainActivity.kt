@@ -45,7 +45,6 @@ import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.BugReport
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.LibraryMusic
 import androidx.compose.material.icons.filled.Speaker
@@ -226,7 +225,6 @@ class MainActivity : ComponentActivity() {
             ) {
                 MassDroidTheme(darkTheme = darkTheme) {
                     MassDroidApp(requestedRoute = requestedRoute, onRouteConsumed = { requestedRoute.value = null })
-                    DevBuildBadge()
                     // Only builds with the self-updater compose it, so R8 can drop the download and
                     // install path from the Play and F-Droid builds.
                     if (net.asksakis.massdroidv2.BuildConfig.ENABLE_UPDATE_CHECK) UpdatePrompt(appUpdateChecker)
@@ -858,30 +856,6 @@ private fun NavHostController.navigateToTopLevel(route: String) {
     }
 }
 
-/**
- * Dev-build marker: a small translucent bug icon pinned top-right, shown only on debug (dev) builds
- * so testers can tell a sideloaded dev APK apart from a release install at a glance. Non-interactive
- * (does not consume touches, so it never blocks the app bar actions underneath). No-op on release.
- */
-@Composable
-private fun DevBuildBadge() {
-    if (!net.asksakis.massdroidv2.BuildConfig.DEBUG) return
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .statusBarsPadding(),
-        contentAlignment = Alignment.TopEnd
-    ) {
-        Icon(
-            imageVector = Icons.Filled.BugReport,
-            contentDescription = "Dev build",
-            tint = MaterialTheme.colorScheme.error.copy(alpha = 0.55f),
-            modifier = Modifier
-                .padding(end = 6.dp, top = 2.dp)
-                .size(18.dp)
-        )
-    }
-}
 
 /**
  * Shows the current release's news once, to somebody who has used the app before.
