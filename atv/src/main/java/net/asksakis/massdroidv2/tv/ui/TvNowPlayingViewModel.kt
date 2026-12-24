@@ -225,6 +225,31 @@ class TvNowPlayingViewModel @Inject constructor(
     /** A short message for the screen to show, such as a dislike that could not be saved. */
     val notice: SharedFlow<String> = _notice.asSharedFlow()
 
+    /** Toggle the currently playing track in Music Assistant favourites. */
+    fun toggleFavorite() {
+        val track = playerRepository.queueState.value?.currentItem?.track ?: return
+        if (track.mediaType != MediaType.TRACK) {
+            _notice.tryEmit("Only music tracks can be added to favourites here")
+            return
+        }
+        val newFavorite = !track.favorite
+        viewModelScope.launch {
+            try {
+                // Update the heart immediately; restore the previous state if the server rejects it.
+                playerRepository.updateCurrentTrackFavorite(newFavorite)
+                musicRepository.setFavorite(track.uri, MediaType.TRACK, track.itemId, newFavorite)
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.w(TAG, "toggleFavorite failed: ${e.message}")
+                if (playerRepository.queueState.value?.currentItem?.track?.uri == track.uri) {
+                    playerRepository.updateCurrentTrackFavorite(track.favorite)
+                }
+                _notice.tryEmit("Couldn't save favourite")
+            }
+        }
+    }
+
     /** "Not for me": the shared [TrackDisliker] records it and skips past the track. */
     fun dislikeCurrentTrack() {
         val track = playerRepository.queueState.value?.currentItem?.track ?: return
