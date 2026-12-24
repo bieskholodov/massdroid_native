@@ -298,7 +298,7 @@ fun HomeScreen(
                         ConnectionStatusIcon(connectionState = connectionState)
                     }
                     MdIconButton(onClick = onNavigateToSettings) {
-                        Icon(Icons.Default.Settings, contentDescription = "Settings")
+                        Icon(Icons.Default.Settings, contentDescription = if (LocalConfiguration.current.locales[0]?.language == "ru") "Настройки" else "Settings")
                     }
                 }
             )
@@ -445,7 +445,7 @@ private fun EmptyStateView(onConfigureServer: () -> Unit) {
             )
             Spacer(modifier = Modifier.height(16.dp))
             MdButton(onClick = onConfigureServer) {
-                Text("Configure Server")
+                Text(if (LocalConfiguration.current.locales[0]?.language == "ru") "Настроить сервер" else "Configure Server")
             }
         }
     }
@@ -631,7 +631,7 @@ private fun ConnectionStatusIcon(connectionState: ConnectionState) {
     if (down) {
         Icon(
             Icons.Default.CloudOff,
-            contentDescription = "Server unreachable",
+            contentDescription = if (LocalConfiguration.current.locales[0]?.language == "ru") "Сервер недоступен" else "Server unreachable",
             tint = MaterialTheme.colorScheme.error,
             modifier = Modifier.graphicsLayer { alpha = pulse.value }
         )
@@ -648,7 +648,7 @@ private fun ConnectionStatusIcon(connectionState: ConnectionState) {
     }
     Icon(
         icon,
-        contentDescription = "Connection status",
+        contentDescription = if (LocalConfiguration.current.locales[0]?.language == "ru") "Состояние подключения" else "Connection status",
         tint = tint,
         modifier = Modifier.graphicsLayer {
             val s = 1f + flash.value * 0.3f   // brief scale pop on the green flash
@@ -680,7 +680,7 @@ private fun ConnectionStatusDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Connection Status") },
+        title = { Text(if (LocalConfiguration.current.locales[0]?.language == "ru") "Состояние подключения" else "Connection Status") },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(statusText, style = MaterialTheme.typography.bodyMedium, color = statusColor)
@@ -694,7 +694,7 @@ private fun ConnectionStatusDialog(
                         color = MaterialTheme.colorScheme.error
                     )
                 } else {
-                    Text("No RTT data yet", style = MaterialTheme.typography.bodyMedium)
+                    Text(if (LocalConfiguration.current.locales[0]?.language == "ru") "Данные RTT пока отсутствуют" else "No RTT data yet", style = MaterialTheme.typography.bodyMedium)
                 }
 
                 if (avgMs != null) {
@@ -715,7 +715,7 @@ private fun ConnectionStatusDialog(
         },
         confirmButton = {},
         dismissButton = {
-            MdTextButton(onClick = onDismiss) { Text("Close") }
+            MdTextButton(onClick = onDismiss) { Text(if (LocalConfiguration.current.locales[0]?.language == "ru") "Закрыть" else "Close") }
         }
     )
 }
@@ -970,7 +970,7 @@ private fun SearchEntryField(onClick: () -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .height(SearchFieldDefaults.Height)
-            .semantics { contentDescription = "Search" }
+            .semantics { contentDescription = if (LocalConfiguration.current.locales[0]?.language == "ru") "Поиск" else "Search" }
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
